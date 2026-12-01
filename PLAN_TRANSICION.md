@@ -1,6 +1,6 @@
 # Plan de Transición: Proyecto NVIDIA Isaac Sim + ROS 2 (UR3)
 
-Repositorio oficial: `https://github.com/LobosMecatronicos/investigacion_NVIDIA_UR3.git`
+Repositorio oficial: `https://github.com/SebasEng/investigacion_NVIDIA_UR3.git`
 
 ---
 
@@ -90,10 +90,9 @@ git push
 
 ### Paso 2.1 — Clonar el repositorio y actualizar
 ```powershell
-git clone https://github.com/LobosMecatronicos/investigacion_NVIDIA_UR3.git
+git clone https://github.com/SebasEng/investigacion_NVIDIA_UR3.git
 cd investigacion_NVIDIA_UR3
-git checkout Setup/ur3-env
-git pull
+git pull origin main
 ```
 
 ### Paso 2.2 — Verificar compatibilidad con la PC Antigua
@@ -119,7 +118,7 @@ Comparar la **Tabla de Inventario** de la PC Antigua contra la PC Nueva:
 Dentro de `wsl -d ROS2-Jammy` (accediendo al repo clonado o clonándolo dentro de WSL para mejor rendimiento de I/O):
 ```bash
 # Recomendado: clonar el repo dentro del filesystem nativo de Linux en WSL (~/)
-git clone https://github.com/LobosMecatronicos/investigacion_NVIDIA_UR3.git ~/investigacion_NVIDIA_UR3
+git clone https://github.com/SebasEng/investigacion_NVIDIA_UR3.git ~/investigacion_NVIDIA_UR3
 cd ~/investigacion_NVIDIA_UR3/ros2_ws
 source /opt/ros/humble/setup.bash
 colcon build --symlink-install
