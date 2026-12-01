@@ -1,0 +1,1 @@
+# pip/pip3 no instalado en WSL ROS2-Jammy

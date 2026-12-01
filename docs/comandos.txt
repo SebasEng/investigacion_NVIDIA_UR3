@@ -1,0 +1,46 @@
+================================================================================
+COMANDOS DEL MANUAL DE INTEGRACIÓN ISAAC SIM - ROS 2 HUMBLE - UR3 HAND-E
+================================================================================
+
+--------------------------------------------------------------------------------
+SECCIÓN 1: ACCESO A WSL2 DESDE POWERSHELL
+--------------------------------------------------------------------------------
+wsl -d ROS2-Jammy
+
+
+--------------------------------------------------------------------------------
+SECCIÓN 2: ENRUTAMIENTO DE RED (POWERSHELL COMO ADMINISTRADOR)
+NOTA: Ejecutar cada línea una por una (presionar Enter tras cada comando).
+--------------------------------------------------------------------------------
+$WSL2_IP = "172.18.254.36"
+
+$Windows_IP = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -notlike "*vEthernet*" -and $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*" } | Select-Object -First 1).IPAddress
+
+netsh interface portproxy add v4tov4 listenport=7400 listenaddress=$Windows_IP connectport=7400 connectaddress=$WSL2_IP
+
+netsh interface portproxy add v4tov4 listenport=7410 listenaddress=$Windows_IP connectport=7410 connectaddress=$WSL2_IP
+
+netsh interface portproxy add v4tov4 listenport=9387 listenaddress=$Windows_IP connectport=9387 connectaddress=$WSL2_IP
+
+netsh interface portproxy show v4tov4
+
+
+--------------------------------------------------------------------------------
+SECCIÓN 3: LANZAMIENTO DE ISAAC SIM (POWERSHELL)
+--------------------------------------------------------------------------------
+cd C:\isaac-sim
+.\isaac-sim.bat
+
+
+--------------------------------------------------------------------------------
+SECCIÓN 3.3: VERIFICACIÓN DEL RELOJ /CLOCK EN WSL2 (UBUNTU)
+--------------------------------------------------------------------------------
+ros2 topic list
+
+ros2 topic echo /clock
+
+
+--------------------------------------------------------------------------------
+SECCIÓN 5: DIAGNÓSTICO DEL ENTORNO ROS 2 EN WSL2 (UBUNTU)
+--------------------------------------------------------------------------------
+echo "=== DISTRO DE UBUNTU ===" && lsb_release -d && echo "" && echo "=== DISTRO DE ROS 2 INSTALADA ===" && echo "ROS_DISTRO: $ROS_DISTRO" && echo "" && echo "=== PAQUETES CLAVE DE ROS 2 DESCARGADOS ===" && dpkg -l | grep -E "ros-humble-(desktop|core|ros-base|vision-msgs|ackermann-msgs)" && echo "" && echo "=== COMANDO ROS2 ===" && which ros2
