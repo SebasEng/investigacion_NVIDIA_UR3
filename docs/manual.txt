@@ -1,0 +1,60 @@
+insertar en el robot que se quiere usar en este caso el ur3 en arrastrarlo en el espacio.
+https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.0/Isaac/Robots/UniversalRobots/ur3/
+
+posteriormente buscar el gripper para esta casion se trata de Roboric_hand_e_edit localizado en 
+
+https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.0/Isaac/Robots/Robotiq/Hand-E/
+
+
+arrastrar el gripper en la parte derecha llamada stage dentro de World
+
+el griper se encimara con el robot 
+
+imagen_1 la jerarquía en stage
+
+Para mover el gripper a una posición deseada tengo que ir al menú de arriba en el apartado edit->luego preferences-> luego se abrirá un menú en el content browser abajo
+
+Bajo la barra lateral izquierda hasta ver stage. y en la sección authoring
+
+en el apartado keep prim world transform when reparenting. cambiarlo a ask asi cada cambio de transfromacion te va apermitir elegir keep o inherent.
+
+arrastrar el gripper dentro de la jerarquía de wrist_3_link y colocarla dentro de ft_frame Isaac preguntara como quieres la transformación colocar (Keep prim transform)
+
+
+El gripper se acercara a la muñeca tres, probablemente en una posición no deseada no se preocupe es normal. una vez haciendo este cambio.
+
+Arrastra una vez más el gripper completo ROBOTIQ_HAND_E_edit en este caso al preguntar se debe colocar como inherit patern transform.
+
+se verá como el gripper regresa a la jerarquía al lado de ur3.
+
+En este caso para este gripper al precionarlo se habilita abajo del menú stage una pesteña llamada property debemos buscar el apartado transform y hacer el acomodo necesario para el gripper
+
+imagen_2 transformación propuesta para el gripper hand_e_edit
+
+a este punto el gripper ya se ve bien. pero al momento de simular por las físicas el gripper cae al vacio por gravedad 
+
+(prueba eso)
+
+Para arreglar eso necesitamos reiniciar la simulación.
+
+dirijirnos al apartado stage
+
+entrar a la carpeta joints
+
+seleccionar la muñeca 3, y decender en property para llegar al apartado physics.
+
+ahí debemos de colocar en body1 add target. asi como de ddesabilitar el apartado joint enable. dentro del path debemos de colocar el base_link que esta dentro del gripper para eso debes de colocar el signo de crpeta para buscar entras al gripper y colocas baselink
+
+una vez colocado debes de habiltar el checkbox de joint enabled 
+debe quedar como se ve en la imagen 3
+
+imagen 3 physics joint configuración
+
+una vez hecho este cambio se puede simular con normalidad y hacer pruebas de movimiento de el ur3
+
+este método esta basado en el primer método del video de Hafeez jimoh : https://www.youtube.com/watch?v=SnwczvOpZOs
+cualquier duda consultar esta fuente 
+
+
+
+
