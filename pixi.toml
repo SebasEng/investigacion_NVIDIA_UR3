@@ -1,0 +1,25 @@
+[workspace]
+name = "investigacion-nvidia-ur3"
+version = "0.1.0"
+description = "ROS 2 Humble (RoboStack) environment on Windows for NVIDIA Isaac Sim + UR3"
+channels = ["https://prefix.dev/conda-forge", "https://prefix.dev/robostack-humble"]
+platforms = ["win-64"]
+
+[dependencies]
+ros-humble-desktop = "*"
+colcon-common-extensions = "*"
+numpy = "*"
+setuptools = "<80"
+pytest = "*"
+
+[activation]
+scripts = ["ros2_ws/install/setup.bat"]
+
+[activation.env]
+ROS_DOMAIN_ID = "0"
+RMW_IMPLEMENTATION = "rmw_fastrtps_cpp"
+FASTDDS_BUILTIN_TRANSPORTS = "UDPv4"
+PYTHONUNBUFFERED = "1"
+
+[tasks]
+build-ws = { cmd = "colcon build --merge-install", cwd = "ros2_ws" }

@@ -8,7 +8,8 @@ def generate_launch_description():
             package='ur3_control_system',
             executable='joint_controller',
             name='joint_controller',
-            output='screen'
+            output='screen',
+            emulate_tty=True
         ),
         
         # 2. Solver cinemático inverso
@@ -16,7 +17,8 @@ def generate_launch_description():
             package='ur3_control_system',
             executable='ik_node',
             name='ik_node',
-            output='screen'
+            output='screen',
+            emulate_tty=True
         ),
         
         # 3. Orquestador secuencial de agarre
@@ -24,6 +26,7 @@ def generate_launch_description():
             package='ur3_control_system',
             executable='routine_pick',
             name='routine_pick',
-            output='screen'
+            output='screen',
+            emulate_tty=True
         ),
     ])

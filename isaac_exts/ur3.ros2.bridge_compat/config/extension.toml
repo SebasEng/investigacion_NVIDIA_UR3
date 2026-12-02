@@ -1,0 +1,12 @@
+[package]
+version = "1.0.0"
+title = "UR3 ROS 2 Bridge Compat (Isaac Sim 6.2)"
+description = "Escucha /joint_command y aplica objetivos articulares al UR3 usando isaacsim.core.prims.Articulation."
+category = "Robotics"
+
+[dependencies]
+"isaacsim.ros2.bridge" = {}
+"isaacsim.core.prims" = {}
+
+[[python.module]]
+name = "ur3.ros2.bridge_compat"

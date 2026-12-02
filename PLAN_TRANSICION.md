@@ -146,17 +146,17 @@ source install/setup.bash
 
 | Parámetro | PC Antigua (Origen) | PC Nueva (Destino) |
 | :--- | :--- | :--- |
-| **Sistema Operativo** | Windows 11 Pro for Workstations (10.0.26300, Build 26300) | *(pendiente)* |
-| **GPU / Driver NVIDIA** | NVIDIA RTX 4000 SFF Ada Generation / Driver `560.94` | *(pendiente)* |
-| **Versión de Isaac Sim** | `5.0.0-rc.45+release.23960.184afb15.gl` (`C:\isaac-sim`) | *(pendiente)* |
-| **Distro WSL2 (`wsl -l -v`)** | `ROS2-Jammy` (WSL 2, default, usuario `investigacionnvidia`, `systemd=true`) | *(pendiente)* |
-| **Ubuntu / ROS 2 Distro** | Ubuntu 22.04.5 LTS / ROS 2 `humble` (Python `3.10.12`) | *(pendiente)* |
-| **`ROS_DOMAIN_ID`** | Default (`0`, no definido explícitamente) | *(pendiente)* |
-| **`RMW_IMPLEMENTATION`** | Default (`rmw_fastrtps_cpp`, `ROS_LOCALHOST_ONLY=0`) | *(pendiente)* |
-| **`.wslconfig` (red/memoria)** | No existe `.wslconfig` (NAT por defecto + `netsh portproxy` puertos `7400`, `7410`, `9387` -> WSL2; ver `env_config/portproxy_windows_old_pc.txt`) | *(pendiente)* |
-| **Ruta códigos ROS 2 en WSL** | `~/ros2_ws/src/ur3_control_system` + 5 scripts sueltos en `~/` | *(pendiente)* |
-| **Ruta escenas `.usd` Isaac Sim** | `Desktop\UR3_GRIPPER_V13.usd`, `Desktop\HERNY\UR3_Hand-E_twin_HERNY.usd`, `Desktop\modelo_ejemplo_bueno.usd`, `Desktop\VERSIONES SEBAS\` | *(pendiente)* |
-| **Peso aprox. escenas / WSL `.tar`** | Escenas `.usd` sueltas `< 1 MB` (sin *Collect Asset*); `ROS2-Jammy` `ext4.vhdx` = `7.23 GB` | *(pendiente)* |
+| **Sistema Operativo** | Windows 11 Pro for Workstations (10.0.26300, Build 26300) | Windows 11 Education (10.0.26200, Build 26200) |
+| **GPU / Driver NVIDIA** | NVIDIA RTX 4000 SFF Ada Generation / Driver `560.94` | NVIDIA RTX Pro 6000 Blackwell (49 GB VRAM) / Driver `596.86` (CUDA `13.2`) |
+| **Versión de Isaac Sim** | `5.0.0-rc.45+release.23960.184afb15.gl` (`C:\isaac-sim`) | `6.2.0-rc.14+release.52805.02189a84.gl` (`E:\isaacsim`; incluye `humble` y `jazzy` en `isaacsim.ros2.core`) |
+| **Distro WSL2 (`wsl -l -v`)** | `ROS2-Jammy` (WSL 2, default, usuario `investigacionnvidia`, `systemd=true`) | No aplicable (VM VMware `VMware20,1` sin virtualización anidada); se usa **ROS 2 Humble nativo en Windows vía Pixi + RoboStack** (`pixi.toml`) |
+| **Ubuntu / ROS 2 Distro** | Ubuntu 22.04.5 LTS / ROS 2 `humble` (Python `3.10.12`) | Windows 11 nativo / ROS 2 `humble` Desktop (RoboStack vía Pixi) |
+| **`ROS_DOMAIN_ID`** | Default (`0`, no definido explícitamente) | Default (`0`) |
+| **`RMW_IMPLEMENTATION`** | Default (`rmw_fastrtps_cpp`, `ROS_LOCALHOST_ONLY=0`) | Default (`rmw_fastrtps_cpp`, `ROS_LOCALHOST_ONLY=0`) |
+| **`.wslconfig` (red/memoria)** | No existe `.wslconfig` (NAT por defecto + `netsh portproxy` puertos `7400`, `7410`, `9387` -> WSL2; ver `env_config/portproxy_windows_old_pc.txt`) | No existe aún (recomendado: `networkingMode=mirrored` en `%USERPROFILE%\.wslconfig`) |
+| **Ruta códigos ROS 2 en WSL** | `~/ros2_ws/src/ur3_control_system` + 5 scripts sueltos en `~/` | Objetivo: `~/investigacion_NVIDIA_UR3/ros2_ws/src/ur3_control_system` |
+| **Ruta escenas `.usd` Isaac Sim** | `Desktop\UR3_GRIPPER_V13.usd`, `Desktop\HERNY\UR3_Hand-E_twin_HERNY.usd`, `Desktop\modelo_ejemplo_bueno.usd`, `Desktop\VERSIONES SEBAS\` | Ya transferidas en `Desktop\Collected_UR3_GRIPPER_V13`, `Desktop\Collected_UR3_Hand-E_twin_HERNY`, `Desktop\Collected_modelo_ejemplo_bueno` |
+| **Peso aprox. escenas / WSL `.tar`** | Escenas `.usd` sueltas `< 1 MB` (sin *Collect Asset*); `ROS2-Jammy` `ext4.vhdx` = `7.23 GB` | Escenas *Collected*: ~9.06 MB c/u; `.tar` descartado por peso (se usará Opción B limpia) |
 
 ---
 
@@ -167,6 +167,6 @@ source install/setup.bash
 - [x] **PC Antigua:** Subir códigos Python/ROS 2 locales de `wsl -d ROS2-Jammy` (`ros2_ws/src/`, `wsl_scripts/`), `herny/`, `docs/`, `env_config/` y `escenas_usd/` al repo
 - [ ] **PC Antigua:** Empaquetar escenas `.usd` de Isaac Sim (*Collect Asset* recomendado para asegurar que no queden referencias locales rotas)
 - [x] **PC Antigua:** Exportar `ROS2-Jammy.tar` en `D:\Backup_WSL\ROS2-Jammy.tar` (Opción A; fuera de Git por límite de 100 MB de GitHub)
-- [ ] **PC Nueva:** Clonar repo e instalar/importar `ROS2-Jammy`
+- [x] **PC Nueva:** Clonar repo e instalar ROS 2 Humble (nativo en Windows vía Pixi + RoboStack, `ur3_control_system` compilado)
 - [ ] **PC Nueva:** Cargar escenas `.usd` en Isaac Sim sin referencias rotas
 - [ ] **PC Nueva:** Verificar `/joint_states` y `/ur3/ee_pose` en tiempo real entre Isaac Sim y ROS 2
