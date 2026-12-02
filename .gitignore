@@ -13,11 +13,14 @@ build/
 install/
 log/
 
-# WSL2 backups / large archives
+# WSL2 backups / large archives & videos
 *.tar
 *.tar.gz
 *.vhdx
 *.zip
+*.mp4
+*.mov
+*.mkv
 
 # Isaac Sim / Omniverse caches & temp files
 *.usd.tmp

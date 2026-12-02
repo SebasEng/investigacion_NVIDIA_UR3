@@ -79,14 +79,13 @@ Este plan está diseñado para ejecutarse en **dos etapas complementarias** para
 ## 4. Tareas Detalladas por Etapa
 
 ### Etapa A — Ejecutar en la PC de Trabajo (Isaac Sim + ROS 2)
-- [ ] **A.1 Auditoría local:** Verificar si existen archivos, escenas `.usd` (*Collected*), scripts o mejoras recientes en la PC de trabajo que aún no estén subidos al repositorio y sincronizarlos (sin subir binarios > 100 MB).
-- [ ] **A.2 Validación de la escena activa:** Confirmar el nombre exacto y configuración física de la escena maestra (ej. `UR3_GRIPPER_V13.usd` / `Collected_UR3_GRIPPER_V13`), incluyendo parámetros del cubo (tamaño/masa si son inspeccionables), parámetros del gripper/Surface Gripper y acción del Action Graph.
-- [ ] **A.3 Ejecución y captura de evidencias de la Prueba Maestra:**
-  - Ejecutar `ur3_routine_pick.launch.py` con Isaac Sim corriendo.
-  - Guardar en `docs/evidencias/` el log real completo de la ejecución (errores máximos en grados en cada waypoint, confirmación de agarre, liberación y llegada a Home), salida de `ros2 topic list` y `ros2 node list`.
-  - Si el usuario toma capturas de pantalla de las fases clave del Pick & Place (aproximación, agarre del cubo, traslado aéreo, liberación en destino), guardarlas en `docs/evidencias/figuras/` con nombres claros.
-- [ ] **A.4 Generar reporte técnico de evidencias:** Crear `docs/EVIDENCIAS_Y_RESULTADOS_TECNICOS.md` con todos los datos verificados, métricas medidas y cualquier detalle técnico adicional observado en la PC de trabajo.
-- [ ] **A.5 Subir a GitHub:** Hacer `git add`, `git commit` y `git push origin main`.
+> **Nota importante:** Las capturas de pantalla y el video demostrativo de la rutina Pick & Place **ya están recolectados en la PC personal**, por lo que en la PC de trabajo **no hace falta tomar capturas de pantalla**. El enfoque aquí es el **escaneo técnico completo del sistema actual** y la **guía exacta de ejecución**.
+
+- [ ] **A.1 Escaneo integral del proyecto actual:** Inspeccionar todo lo que vive en la PC de trabajo (escenas `.usd` / carpetas `Collected_*`, extensión `ur3.ros2.bridge_compat`, paquete `ur3_control_system`, lanzadores `.bat`, `pixi.toml`, variables de entorno) y sincronizar al repo cualquier cambio o archivo de código/configuración que falte (sin subir binarios > 100 MB).
+- [ ] **A.2 Documentación precisa de cómo funciona el sistema hoy:** Explicar con base en el código y la escena real cómo opera la comunicación Isaac Sim 6.2 ↔ ROS 2 Humble (FastDDS), el ensamble UR3 + Robotiq Hand-E, el Action Graph, el control de los dedos y el *Surface Gripper*, los nodos ROS 2 (`joint_controller`, `ik_node`, `routine_pick`, `trajectory_planner`, `telemetry_streamer`) y todos los tópicos activos.
+- [ ] **A.3 Guía exacta de qué se requiere para probar la simulación:** Detallar paso a paso qué necesita un usuario nuevo para abrir Isaac Sim, cargar la escena correcta, levantar ROS 2, verificar comunicación y ejecutar la prueba maestra Pick & Place (`ur3_routine_pick.launch.py`), incluyendo requisitos previos y solución de fallas comunes.
+- [ ] **A.4 Evidencias de terminal (opcional pero recomendado):** Si es posible correr o revisar una ejecución de `ur3_routine_pick.launch.py`, incluir el log de salida real (errores máximos en grados por waypoint, `ros2 topic list`, `ros2 node list`).
+- [ ] **A.5 Generar el documento técnico y subirlo a GitHub:** Guardar todo lo anterior en `docs/EVIDENCIAS_Y_RESULTADOS_TECNICOS.md` y hacer `git add`, `git commit` y `git push origin main` para continuar la redacción del reporte final en la PC personal.
 
 ### Etapa B — Consolidación del Reporte Final (PC de Trabajo o PC Personal)
 - [ ] **B.1 Revisión integral:** Leer `docs/EVIDENCIAS_Y_RESULTADOS_TECNICOS.md`, `docs/Manual.tex` y el protocolo PDF.
