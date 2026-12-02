@@ -81,6 +81,7 @@
       {¡}{{!`}}1 {¿}{{?`}}1
 }
 \lstset{style=mystyle}
+\renewcommand{\lstlistingname}{Listado}
 
 % --- Encabezado y pie de página ---
 \pagestyle{fancy}
@@ -181,14 +182,14 @@ La Tabla~\ref{tab:entorno_hw_sw} detalla la configuración verificada de hardwar
 \caption{Especificaciones verificadas del entorno operativo actual.}
 \label{tab:entorno_hw_sw}
 \renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{>{\bfseries}p{4.3cm} >{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{4.6cm} >{\raggedright\arraybackslash}X}
 \toprule
 Componente & Especificación Verificada \\
 \midrule
 Sistema Operativo & Windows 11 Education (Versión 25H2, Build 26200) \\
 Procesador (CPU) & Intel\textsuperscript{\textregistered} Xeon\textsuperscript{\textregistered} 6710E (24 núcleos / 24 hilos) \\
 Memoria RAM & 128\,GB (131,071\,MB) \\
-GPU / Driver / CUDA & NVIDIA RTX Pro 6000 Blackwell (49\,GB VRAM) / Driver \texttt{596.86} / CUDA \texttt{13.2} \\
+GPU / Driver / \mbox{CUDA} & NVIDIA RTX Pro 6000 Blackwell (49\,GB VRAM) / Driver \texttt{596.86} / CUDA \texttt{13.2} \\
 Simulador & NVIDIA Isaac Sim \texttt{6.2.0-rc.14} (\texttt{E:\textbackslash isaacsim}) \\
 Middleware ROS 2 & ROS 2 \texttt{humble} Desktop (RoboStack vía Pixi, \texttt{pixi.toml}) \\
 RMW / Transporte DDS & \texttt{rmw\_fastrtps\_cpp}, \texttt{ROS\_DOMAIN\_ID=0}, \texttt{FASTDDS\_BUILTIN\_TRANSPORTS=UDPv4} \\
@@ -209,8 +210,8 @@ La Figura~\ref{fig:arquitectura_sistema} ilustra la arquitectura completa de com
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-    node distance=0.9cm and 1.3cm,
-    box/.style={rectangle, draw=iberoDark, rounded corners=3pt, thick, align=center, minimum width=3.5cm, minimum height=1.05cm, font=\footnotesize},
+    node distance=1.1cm and 1.3cm,
+    box/.style={rectangle, draw=iberoDark, rounded corners=3pt, thick, align=center, minimum width=3.6cm, minimum height=1.1cm, font=\footnotesize},
     rosbox/.style={box, fill=boxblue, draw=boxblueframe},
     isaacbox/.style={box, fill=backcolour, draw=iberoRed},
     arrow/.style={-{Stealth[length=2.4mm]}, thick, draw=iberoDark},
@@ -219,35 +220,35 @@ La Figura~\ref{fig:arquitectura_sistema} ilustra la arquitectura completa de com
 
 % Nodos ROS 2
 \node[rosbox] (rp) {\textbf{ur3\_routine\_pick}\\Orquestador Pick \& Place\\(Lazo cerrado)};
-\node[rosbox, below=1.0cm of rp] (ik) {\textbf{ur3\_ik\_node}\\Solver IK Analítico D-H\\($d_6 = 0.1650\,$m)};
-\node[rosbox, below=1.0cm of ik] (jc) {\textbf{ur3\_joint\_controller}\\Conversión Grados $\rightarrow$ Rad};
+\node[rosbox, below=1.15cm of rp] (ik) {\textbf{ur3\_ik\_node}\\Solver IK Analítico D-H\\($d_6 = 0.1650\,$m)};
+\node[rosbox, below=1.15cm of ik] (jc) {\textbf{ur3\_joint\_controller}\\Conversión Grados $\rightarrow$ Rad};
 
 % Nodos Isaac Sim
-\node[isaacbox, right=3.8cm of rp] (ag) {\textbf{Action Graph (\texttt{/World/ActionGraph})}\\ROS2PublishJointState / Odometry\\ROS2SubscribeJointState (Gripper)\\Compare $<0.005 \rightarrow$ Surface Gripper};
-\node[isaacbox, below=1.0cm of ag] (ur3) {\textbf{Gemelo Digital USD}\\ \texttt{/World/ur3} + Robotiq Hand-E\\(6 Revolute + \texttt{Slider\_1/2} + Cubo)};
-\node[isaacbox, below=1.0cm of ur3] (ext) {\textbf{Extensión \texttt{ur3.ros2.bridge\_compat}}\\ \texttt{UsdPhysics.DriveAPI} ($22^\circ$/s)\\Reset automático PLAY/STOP};
+\node[isaacbox, right=4.8cm of rp] (ag) {\textbf{Action Graph (\texttt{/World/ActionGraph})}\\ROS2PublishJointState / Odometry\\ROS2SubscribeJointState (Gripper)\\Compare $<0.005 \rightarrow$ Surface Gripper};
+\node[isaacbox, below=1.15cm of ag] (ur3) {\textbf{Gemelo Digital USD}\\ \texttt{/World/ur3} + Robotiq Hand-E\\(6 Revolute + \texttt{Slider\_1/2} + Cubo)};
+\node[isaacbox, below=1.15cm of ur3] (ext) {\textbf{Extensión \texttt{ur3.ros2.bridge\_compat}}\\ \texttt{UsdPhysics.DriveAPI} ($22^\circ$/s)\\Reset automático PLAY/STOP};
 
 % Contenedores
 \begin{scope}[on background layer]
-    \node[draw=boxblueframe, dashed, thick, rounded corners=5pt, fill=boxblue!30, fit=(rp)(ik)(jc), inner sep=10pt, label={[font=\small\bfseries\color{boxblueframe}]above:ROS 2 Humble (Pixi / RoboStack)}] (rosgroup) {};
-    \node[draw=iberoRed, dashed, thick, rounded corners=5pt, fill=iberoRed!5, fit=(ag)(ur3)(ext), inner sep=10pt, label={[font=\small\bfseries\color{iberoRed}]above:NVIDIA Isaac Sim 6.2 (PhysX + USD)}] (isaacgroup) {};
+    \node[draw=boxblueframe, dashed, thick, rounded corners=5pt, fill=boxblue!30, fit=(rp)(ik)(jc), inner sep=11pt, label={[font=\small\bfseries\color{boxblueframe}]above:ROS 2 Humble (Pixi / RoboStack)}] (rosgroup) {};
+    \node[draw=iberoRed, dashed, thick, rounded corners=5pt, fill=iberoRed!5, fit=(ag)(ur3)(ext), inner sep=11pt, label={[font=\small\bfseries\color{iberoRed}]above:NVIDIA Isaac Sim 6.2 (PhysX + USD)}] (isaacgroup) {};
 \end{scope}
 
 % Conexiones internas ROS 2
 \draw[arrow] (rp) -- node[labelstyle, right] {/ur3/target\_pose} (ik);
 \draw[arrow] (ik) -- node[labelstyle, right] {/ur3/target\_angles\_deg} (jc);
-\draw[arrow] (rp.west) -- ++(-0.55,0) |- node[labelstyle, pos=0.25, left] {HOME (0°)} (jc.west);
+\draw[arrow] (rp.west) -- ++(-0.65,0) |- node[labelstyle, pos=0.25, left] {HOME ($0^\circ$)} (jc.west);
 
 % Conexiones internas Isaac Sim
 \draw[arrow] (ext) -- (ur3);
 \draw[arrow] (ag) -- (ur3);
 \draw[arrow] (ur3.east) -- ++(0.45,0) |- (ag.east);
 
-% Conexiones entre ROS 2 e Isaac Sim
+% Conexiones entre ROS 2 e Isaac Sim (sin cruces sobre etiquetas)
+\draw[arrow, draw=iberoRed] (rp.east) ++(0,0.18) -- node[labelstyle, above] {/gripper\_joint\_states (m)} ([yshift=0.18cm]ag.west);
+\draw[arrow, draw=boxblueframe] ([yshift=-0.22cm]ag.west) -- node[labelstyle, below] {/joint\_states (8 DOFs, lazo cerrado)} ([yshift=-0.22cm]rp.east);
+\draw[arrow, draw=boxblueframe] ([yshift=-0.22cm]ag.west) ++(-0.7,0) |- node[labelstyle, pos=0.75, below] {/joint\_states} (ik.east);
 \draw[arrow, draw=iberoRed] (jc.east) -- node[labelstyle, above] {/joint\_command} node[labelstyle, below] {(JointState, rad)} (ext.west);
-\draw[arrow, draw=iberoRed] (rp.east) -- node[labelstyle, above] {/gripper\_joint\_states} node[labelstyle, below] {(JointState, m)} (ag.west);
-\draw[arrow, draw=boxblueframe] (ag.south west) -- ++(-0.7,-0.45) -- node[labelstyle, above, sloped] {/joint\_states (8 DOFs)} (ik.east);
-\draw[arrow, draw=boxblueframe] (ag.west) ++(0,-0.25) -| ++(-1.5,-0.55) |- node[labelstyle, pos=0.72, below] {Retroalimentación /joint\_states} (rp.south east);
 
 \end{tikzpicture}
 }
@@ -260,16 +261,16 @@ La Figura~\ref{fig:arquitectura_sistema} ilustra la arquitectura completa de com
 % ==============================================================================
 \section{Desarrollo y Validación del Gemelo Digital (UR3 + Robotiq Hand-E)}
 
-La construcción del gemelo digital partió del procedimiento metodológico documentado previamente en el \textit{Manual de Integración} (\texttt{docs/Manual.tex}), basado en la técnica de reemparentamiento y acoplamiento cinemático en jerarquía USD pura (sin dependencias de ensambladores externos), y evolucionó hasta una escena física autocontenida (\texttt{Collected\_UR3\_GRIPPER\_V13/UR3\_GRIPPER\_V13.usd}) lista para tareas de manipulación.
+La construcción del gemelo digital partió del procedimiento metodológico documentado previamente en el \textit{Manual de Integración} (\path{docs/Manual.tex}), basado en la técnica de reemparentamiento y acoplamiento cinemático en jerarquía USD pura (sin dependencias de ensambladores externos), y evolucionó hasta una escena física autocontenida (\path{Collected_UR3_GRIPPER_V13/UR3_GRIPPER_V13.usd}) lista para tareas de manipulación.
 
 \subsection{Integración Mecánica en USD y Acoplamiento Rígido (\texttt{FixedJoint})}
 
 El ensamble del manipulador y su efector final siguió cuatro pasos clave verificados en NVIDIA Isaac Sim:
 \begin{enumerate}[leftmargin=1.5em]
-    \item \textbf{Habilitación del puente ROS 2:} Activación y autocarga de la extensión \texttt{isaacsim.ros2.bridge} en el panel de extensiones de Isaac Sim (Figura~\ref{fig:manual_bridge}).
-    \item \textbf{Instanciación de los assets oficiales:} Importación del brazo \texttt{Isaac/Robots/UniversalRobots/ur3/ur3.usd} y de la pinza paralela editable \texttt{Isaac/Robots/Robotiq/Hand-E/Robotiq\_Hand\_E\_edit.usd} bajo la raíz \texttt{/World} (Figuras~\ref{fig:manual_ur3_visor} y~\ref{fig:manual_stage_inicial}).
-    \item \textbf{Alineación por reemparentamiento (\textit{Reparenting}):} Configurando \textit{Keep prim world transform when reparenting = Ask}, se trasladó el gripper hacia \texttt{/World/ur3/wrist\_3\_link/ft\_frame} preservando su transformación local y se restauró bajo \texttt{/World} heredando la transformación de la brida, ajustando las rotaciones cartesianas en \textit{Property $\rightarrow$ Transform} (Figura~\ref{fig:manual_gripper_transform}).
-    \item \textbf{Vinculación física independiente:} Se conservó intacta la cadena cinemática original del UR3 (\texttt{wrist\_3\_joint} uniendo \texttt{wrist\_2\_link} con \texttt{wrist\_3\_link}) y se creó una junta fija independiente (\texttt{FixedJoint}) vinculando \textbf{Body 0} = \texttt{/World/ur3/wrist\_3\_link} con \textbf{Body 1} = \texttt{/World/Robotiq\_Hand\_E\_edit/base\_link} (Figura~\ref{fig:manual_fixed_joint}). Al iniciar el solver PhysX, ambos cuerpos permanecen rígidamente acoplados sin oscilaciones ni desprendimientos.
+    \item \textbf{Habilitación del puente ROS 2:} Activación y autocarga de la extensión \path{isaacsim.ros2.bridge} en el panel de extensiones de Isaac Sim (Figura~\ref{fig:manual_bridge}).
+    \item \textbf{Instanciación de los assets oficiales:} Importación del brazo \path{Isaac/Robots/UniversalRobots/ur3/ur3.usd} y de la pinza paralela editable \path{Isaac/Robots/Robotiq/Hand-E/Robotiq_Hand_E_edit.usd} bajo la raíz \path{/World} (Figuras~\ref{fig:manual_ur3_visor} y~\ref{fig:manual_stage_inicial}).
+    \item \textbf{Alineación por reemparentamiento (\textit{Reparenting}):} Configurando \textit{Keep prim world transform when reparenting = Ask}, se trasladó el gripper hacia \path{/World/ur3/wrist_3_link/ft_frame} preservando su transformación local y se restauró bajo \path{/World} heredando la transformación de la brida, ajustando las rotaciones cartesianas en \textit{Property $\rightarrow$ Transform} (Figura~\ref{fig:manual_gripper_transform}).
+    \item \textbf{Vinculación física independiente:} Se conservó intacta la cadena cinemática original del UR3 (\texttt{wrist\_3\_joint} uniendo \texttt{wrist\_2\_link} con \texttt{wrist\_3\_link}) y se creó una junta fija independiente (\texttt{FixedJoint}) vinculando \textbf{Body 0} = \path{/World/ur3/wrist_3_link} con \textbf{Body 1} = \path{/World/Robotiq_Hand_E_edit/base_link} (Figura~\ref{fig:manual_fixed_joint}). Al iniciar el solver PhysX, ambos cuerpos permanecen rígidamente acoplados sin oscilaciones ni desprendimientos.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -308,7 +309,7 @@ El ensamble del manipulador y su efector final siguió cuatro pasos clave verifi
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.55\textwidth]{figuras/4.png}
-    \caption{Configuración del \texttt{FixedJoint} independiente vinculando rígidamente la brida \texttt{wrist\_3\_link} con la \texttt{base\_link} del efector final Robotiq Hand-E.}
+    \caption[Configuración del FixedJoint entre wrist\_3\_link y base\_link del Hand-E.]{Configuración del \texttt{FixedJoint} independiente vinculando rígidamente la brida \texttt{wrist\_3\_link} con la \texttt{base\_link} del efector final Robotiq Hand-E.}
     \label{fig:manual_fixed_joint}
 \end{figure}
 
@@ -344,17 +345,17 @@ El paquete ROS 2 \texttt{ur3\_control\_system} (\texttt{ament\_python}) encapsul
 \centering
 \caption{Nodos ejecutables del paquete ROS 2 \texttt{ur3\_control\_system}.}
 \label{tab:nodos_ros2}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{>{\ttfamily\footnotesize}p{3.5cm} >{\ttfamily\footnotesize}p{3.5cm} >{\raggedright\arraybackslash\footnotesize}X}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\ttfamily\scriptsize}p{3.4cm} >{\raggedright\arraybackslash\ttfamily\scriptsize}p{3.9cm} >{\raggedright\arraybackslash\footnotesize}X}
 \toprule
 \textbf{Ejecutable} & \textbf{Archivo fuente} & \textbf{Función técnica} \\
 \midrule
-joint\_controller & ur3\_joint\_controller.py & Se suscribe a \texttt{/ur3/target\_angles\_deg} (6 ángulos en grados) y consola interactiva; convierte a radianes y publica \texttt{JointState} en \texttt{/joint\_command}. \\
-ik\_node & ur3\_ik\_node.py & Solver analítico de cinemática inversa (IK) del UR3 con parámetros D-H extendidos ($d_6 = 0.1650\,$m), compensación de $180^\circ$ en base y selección de la rama óptima de mínima distancia articular respecto a \texttt{/joint\_states}. \\
-routine\_pick & ur3\_routine\_pick.py & Orquestador maestro de \textit{Pick \& Place} en \textbf{lazo cerrado}: valida llegada articular por retroalimentación de \texttt{/joint\_states} antes de cada transición, controla suavemente el gripper y retorna a \texttt{HOME}. \\
-ur3\_trajectory\_planner & ur3\_trajectory\_planner.py & Planeador cartesiano \texttt{MoveL} en línea recta a 50\,Hz con perfil polinomial quíntico suave $s(\tau)=10\tau^3-15\tau^4+6\tau^5$. \\
-telemetry\_streamer & ur3\_telemetry\_streamer.py & Cálculo de cinemática directa D-H y despliegue tabular en tiempo real a 50\,Hz. \\
-telemetry\_streamer\_isaac & ur3\_telemetry\_streamer\_isaac.py & Monitoreo en tiempo real de la pose reportada directamente por Isaac Sim en \texttt{/ur3/isaac\_pose}. \\
+joint\_\allowbreak controller & ur3\_\allowbreak joint\_\allowbreak controller.py & Se suscribe a \path{/ur3/target_angles_deg} (6 ángulos en grados) y consola interactiva; convierte a radianes y publica \texttt{JointState} en \path{/joint_command}. \\
+ik\_node & ur3\_ik\_node.py & Solver analítico de cinemática inversa (IK) del UR3 con parámetros D-H extendidos ($d_6 = 0.1650\,$m), compensación de $180^\circ$ en base y selección de la rama óptima de mínima distancia articular respecto a \path{/joint_states}. \\
+routine\_pick & ur3\_routine\_pick.py & Orquestador maestro de \textit{Pick \& Place} en \textbf{lazo cerrado}: valida llegada articular por retroalimentación de \path{/joint_states} antes de cada transición, controla suavemente el gripper y retorna a \texttt{HOME}. \\
+ur3\_\allowbreak trajectory\_\allowbreak planner & ur3\_\allowbreak trajectory\_\allowbreak planner.py & Planeador cartesiano \texttt{MoveL} en línea recta a 50\,Hz con perfil polinomial quíntico suave $s(\tau)=10\tau^3-15\tau^4+6\tau^5$. \\
+telemetry\_\allowbreak streamer & ur3\_\allowbreak telemetry\_\allowbreak streamer.py & Cálculo de cinemática directa D-H y despliegue tabular en tiempo real a 50\,Hz. \\
+telemetry\_\allowbreak streamer\_\allowbreak isaac & ur3\_\allowbreak telemetry\_\allowbreak streamer\_\allowbreak isaac.py & Monitoreo en tiempo real de la pose reportada directamente por Isaac Sim en \path{/ur3/isaac_pose}. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -383,8 +384,8 @@ La Tabla~\ref{tab:topicos_ros2} documenta los tópicos activos verificados duran
 \centering
 \caption{Tópicos ROS 2 activos en la arquitectura de simulación UR3 + Hand-E.}
 \label{tab:topicos_ros2}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{>{\ttfamily\scriptsize}p{3.1cm} >{\ttfamily\scriptsize}p{3.2cm} >{\raggedright\arraybackslash\scriptsize}p{2.7cm} >{\raggedright\arraybackslash\scriptsize}X}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\ttfamily\scriptsize}p{3.0cm} >{\raggedright\arraybackslash\ttfamily\scriptsize}p{3.9cm} >{\raggedright\arraybackslash\scriptsize}p{2.5cm} >{\raggedright\arraybackslash\scriptsize}X}
 \toprule
 \textbf{Tópico} & \textbf{Tipo de mensaje} & \textbf{Publicador} & \textbf{Suscriptor(es) y propósito} \\
 \midrule
@@ -440,6 +441,7 @@ Durante la validación en la estación de trabajo (ejecución registrada en el l
     \item \textbf{Estabilidad física y tiempo de ciclo:} La extensión \texttt{ur3.ros2.bridge\_compat} enlazó los 6 drives a $22.0^\circ/\text{s}$ y la rutina completa de 9 fases concluyó en \textbf{$\approx 82.8\,$s} sin deslizamiento, sin expulsión del cubo al cerrar el gripper y sin rebote al depositarlo en el destino.
 \end{itemize}
 
+\noindent\begin{minipage}{\textwidth}
 \begin{lstlisting}[language=bash, caption={Lectura real verificada de \texttt{/joint\_states} publicada por NVIDIA Isaac Sim 6.2 hacia ROS 2 Humble.}]
 name:
 - shoulder_pan_joint
@@ -452,6 +454,7 @@ name:
 - Slider_2
 position: [0.0, 0.0012, 0.0005, 0.0, 0.0, 0.0, 0.025, 0.025]
 \end{lstlisting}
+\end{minipage}
 
 \subsection{Evidencia Visual Secuencial de la Ejecución}
 
@@ -557,7 +560,7 @@ pixi run build-ws
 ros2 topic list
 ros2 topic echo /joint_states --once
 \end{lstlisting}
-    Confirmar la presencia de \texttt{/joint\_states}, \texttt{/joint\_command}, \texttt{/gripper\_joint\_states} y \texttt{/ur3/isaac\_pose}.
+    Confirmar la presencia de \path{/joint_states}, \path{/joint_command}, \path{/gripper_joint_states} y \path{/ur3/isaac_pose}.
     \item \textbf{Ejecutar la prueba maestra \textit{Pick \& Place}:}
 \begin{lstlisting}[language=bash]
 ros2 launch ur3_control_system ur3_routine_pick.launch.py
@@ -567,7 +570,7 @@ ros2 launch ur3_control_system ur3_routine_pick.launch.py
 
 \subsection{Solución Rápida de Problemas Comunes}
 \begin{itemize}[leftmargin=1.5em]
-    \item \textbf{Bloqueo de PowerShell (\texttt{ExecutionPolicy}):} Ejecutar \texttt{Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned} una sola vez.
+    \item \textbf{Bloqueo de PowerShell (\texttt{ExecutionPolicy}):} Ejecutar una sola vez \texttt{Set-ExecutionPolicy} \texttt{-Scope CurrentUser -ExecutionPolicy RemoteSigned}.
     \item \textbf{Ausencia de tópicos en \texttt{ros2 topic list}:} Verificar que Isaac Sim fue abierto mediante \texttt{abrir\_isaac\_ros2.bat} (no con el ejecutable genérico) y que la simulación está en \textbf{Play ($\blacktriangleright$)}.
     \item \textbf{Error \texttt{Permission denied} al recompilar con \texttt{pixi run build-ws}:} Detener previamente cualquier proceso activo de \texttt{ros2 launch} con \texttt{Ctrl+C}.
 \end{itemize}
