@@ -1,0 +1,634 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Codificación e idioma ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+
+% --- Márgenes y tipografía ---
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.4cm, right=2.4cm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Gráficos, tablas y colores ---
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+% --- Diagrama vectorial de arquitectura ---
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+
+% --- Hipervínculos ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=iberoRed,
+    urlcolor=iberoDark,
+    citecolor=iberoRed,
+    pdftitle={Reporte de Resultados - Semestre Otoño 2026 - Gemelo Digital UR3 en NVIDIA Isaac},
+    pdfauthor={Universidad Iberoamericana Ciudad de México - DEII / IMSC}
+}
+
+% --- Paleta institucional IBERO ---
+\definecolor{iberoRed}{RGB}{180, 20, 35}
+\definecolor{iberoDark}{RGB}{45, 45, 50}
+\definecolor{codegreen}{rgb}{0,0.55,0}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codepurple}{rgb}{0.55,0,0.75}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.97}
+\definecolor{boxblue}{RGB}{235, 243, 252}
+\definecolor{boxblueframe}{RGB}{40, 95, 160}
+\definecolor{boxamber}{RGB}{255, 248, 232}
+\definecolor{boxamberframe}{RGB}{185, 130, 20}
+
+% --- Estilo de bloques de código (compatible con UTF-8 en pdflatex) ---
+\usepackage{listings}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{iberoRed}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=6pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{black!15},
+    literate=
+      {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+      {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+      {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {°}{{\textdegree}}1 {→}{{$\rightarrow$}}1
+      {¡}{{!`}}1 {¿}{{?`}}1
+}
+\lstset{style=mystyle}
+
+% --- Encabezado y pie de página ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{iberoDark}{IBERO Ciudad de México --- DEII / IMSC}}
+\fancyhead[R]{\footnotesize\textcolor{iberoRed}{Reporte de Resultados --- Otoño 2026}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ==============================================================================
+% PORTADA
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.8cm}
+    {\Large\bfseries\textcolor{iberoRed}{UNIVERSIDAD IBEROAMERICANA CIUDAD DE MÉXICO}}\\[0.25cm]
+    {\normalsize Departamento de Estudios en Ingeniería para la Innovación (DEII) --- IMSC}\\[0.2cm]
+    {\small Dirección de Investigación y Posgrado (DINVP) --- Convocatoria Extraordinaria de Investigación en IA}\\[1.2cm]
+
+    \rule{\textwidth}{1.5pt}\\[0.6cm]
+    {\LARGE\bfseries Reporte de Resultados --- Semestre Otoño 2026}\\[0.4cm]
+    {\Large\textcolor{iberoDark}{Gemelo Digital y Plataforma de Control en ROS 2 para el Manipulador Colaborativo UR3 con Gripper Robotiq Hand-E en NVIDIA Isaac Sim}}\\[0.5cm]
+    \rule{\textwidth}{1.5pt}\\[1.4cm]
+
+    \begin{tcolorbox}[colback=backcolour,colframe=iberoRed,width=0.92\textwidth,arc=2mm]
+        \textbf{Proyecto de Investigación:} Gemelo Digital y Aprendizaje por Refuerzo para Robótica Colaborativa (UR3) en NVIDIA Isaac.\\[0.2cm]
+        \textbf{Investigador Responsable:} Mtro. Julio Antonio Caballero Mora (Académico TC --- DEII / IMSC).\\[0.2cm]
+        \textbf{Periodo Reportado:} Semestre Otoño 2026 (agosto -- diciembre 2026).\\[0.2cm]
+        \textbf{Repositorio de Código y Evidencias:} \url{https://github.com/SebasEng/investigacion_NVIDIA_UR3}
+    \end{tcolorbox}
+
+    \vfill
+    {\normalsize Ciudad de México, diciembre de 2026}
+\end{titlepage}
+
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+% ==============================================================================
+% 1. RESUMEN EJECUTIVO Y ALINEACIÓN CON EL PROTOCOLO
+% ==============================================================================
+\section{Resumen Ejecutivo y Estado frente al Protocolo de Investigación}
+
+El presente documento reporta los resultados técnicos y avances consolidados durante el semestre \textbf{Otoño 2026} dentro del proyecto de investigación \textit{``Gemelo Digital y Aprendizaje por Refuerzo para Robótica Colaborativa (UR3) en NVIDIA Isaac''}, adscrito a la Convocatoria Extraordinaria de Proyectos de Investigación en Inteligencia Artificial de la Universidad Iberoamericana Ciudad de México.
+
+El objetivo global de la investigación consiste en construir un gemelo digital físicamente preciso del robot colaborativo \textbf{Universal Robots UR3 CB-Series} equipado con el efector final \textbf{Robotiq Hand-E} dentro del ecosistema \textbf{NVIDIA Isaac}, con el fin de habilitar posteriormente el entrenamiento seguro y paralelizado de políticas de Aprendizaje por Refuerzo Profundo (\textit{Deep Reinforcement Learning}, DRL) para tareas de manipulación (\textit{pick and place}) y transferencia futura al hardware físico (\textit{Sim2Real}).
+
+Durante el periodo reportado se completaron y validaron satisfactoriamente las \textbf{Etapas I, II y III} del cronograma original del protocolo:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Infraestructura operativa de alto rendimiento:} Despliegue y puesta en marcha de \textbf{NVIDIA Isaac Sim 6.2} acelerado por GPU (\textbf{NVIDIA RTX Pro 6000 Blackwell}, 49\,GB VRAM) integrado en comunicación bidireccional de baja latencia con \textbf{ROS 2 Humble} mediante protocolo FastDDS sobre UDPv4.
+    \item \textbf{Gemelo Digital UR3 + Robotiq Hand-E físicamente validado:} Ensamble modular en formato USD con acoplamiento cinemático rígido (\texttt{FixedJoint}), dedos prismáticos actuados (\texttt{Slider\_1}, \texttt{Slider\_2}) y mecanismo de sujeción controlada (\textit{Surface Gripper}) libre de colisiones espurias o inestabilidades del motor físico PhysX.
+    \item \textbf{Arquitectura de control y cinemática inversa en ROS 2:} Desarrollo completo del paquete \texttt{ur3\_control\_system} (controlador articular, solver analítico de cinemática inversa con parámetros Denavit-Hartenberg extendidos al TCP del gripper, planeador cartesiano \texttt{MoveL}, telemetría a 50\,Hz y orquestador sincronizado en lazo cerrado), junto con una extensión dedicada en Isaac Sim (\texttt{ur3.ros2.bridge\_compat}).
+    \item \textbf{Prueba maestra de validación (\textit{Pick \& Place}):} Ejecución integral, reproducible y exitosa de una rutina autónoma de sujeción de un cubo con fuerza controlada, elevación vertical, traslado aéreo en arco de $180^\circ$, liberación suave en zona destino y retorno a posición \texttt{HOME} en un tiempo aproximado de \textbf{82.8\,s}.
+\end{itemize}
+
+\begin{tcolorbox}[colback=boxamber,colframe=boxamberframe,title=\textbf{Estado transparente frente al Aprendizaje por Refuerzo (RL)}]
+A la fecha de cierre de este informe, \textbf{las Etapas IV y V correspondientes al entrenamiento de agentes mediante Aprendizaje por Refuerzo aún no han dado inicio}. No obstante, toda la plataforma experimental virtual, el modelo físico validado del UR3 + Robotiq Hand-E, la telemetría articular en tiempo real y la rutina maestra cinemática de \textit{pick and place} quedan completamente operativos y documentados, conformando la base técnica indispensable para iniciar el entrenamiento paralelo en \textbf{NVIDIA Isaac Lab} en el siguiente periodo.
+\end{tcolorbox}
+
+La Tabla~\ref{tab:estado_protocolo} sintetiza el grado de avance respecto a las seis etapas establecidas en el protocolo oficial.
+
+\begin{table}[H]
+\centering
+\caption{Estado de avance del proyecto respecto al cronograma del protocolo de investigación (Otoño 2026).}
+\label{tab:estado_protocolo}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}c >{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+Etapa & Descripción (Protocolo) & Estado & Evidencia / Entregable consolidado \\
+\midrule
+I & Familiarización con infraestructura GPU & \textbf{Completada} & Comprensión del ecosistema NVIDIA Omniverse, Isaac Sim y aprovechamiento de aceleración GPU. \\
+II & Configuración y puesta en marcha del entorno & \textbf{Completada} & Isaac Sim 6.2 + ROS 2 Humble (Pixi/RoboStack) + FastDDS UDPv4 + lanzadores automatizados (\texttt{.bat}). \\
+III & Desarrollo y validación del Gemelo Digital UR3 & \textbf{Completada y Validada} & Escena \texttt{UR3\_GRIPPER\_V13.usd}, extensión \texttt{ur3.ros2.bridge\_compat}, paquete \texttt{ur3\_control\_system} y prueba maestra \textit{Pick \& Place} con IK analítica. \\
+IV & Diseño e implementación de entorno RL & \textbf{Pendiente (Base lista)} & Sin entrenamiento iniciado; gemelo digital, contacto del cubo y \textit{baseline} cinemático listos para Isaac Lab. \\
+V & Escalamiento en GPUs y convergencia RL & \textbf{Pendiente} & Programado para el siguiente ciclo de investigación una vez definidas las funciones de recompensa. \\
+VI & Cierre parcial y generación de entregables & \textbf{En curso} & Manual de integración (\texttt{Manual.tex}), guía de reproducibilidad y presente Reporte de Resultados Otoño 2026. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+% 2. ARQUITECTURA OPERATIVA DEL SISTEMA
+% ==============================================================================
+\section{Arquitectura Operativa Actual del Sistema}
+
+El sistema opera de manera integrada en una estación de trabajo de alto rendimiento con \textbf{Windows 11}, ejecutando de forma nativa tanto \textbf{NVIDIA Isaac Sim 6.2} como \textbf{ROS 2 Humble Desktop} (gestionado mediante un entorno reproducible \textbf{Pixi / RoboStack} definido en \texttt{pixi.toml} y \texttt{pixi.lock}). Esta configuración elimina capas intermedias de virtualización de red y permite la comunicación directa entre el motor de simulación física PhysX y los nodos de control robótico.
+
+\subsection{Especificaciones del Entorno de Cómputo y Software}
+
+La Tabla~\ref{tab:entorno_hw_sw} detalla la configuración verificada de hardware y software sobre la cual opera la plataforma.
+
+\begin{table}[H]
+\centering
+\caption{Especificaciones verificadas del entorno operativo actual.}
+\label{tab:entorno_hw_sw}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{4.3cm} >{\raggedright\arraybackslash}X}
+\toprule
+Componente & Especificación Verificada \\
+\midrule
+Sistema Operativo & Windows 11 Education (Versión 25H2, Build 26200) \\
+Procesador (CPU) & Intel\textsuperscript{\textregistered} Xeon\textsuperscript{\textregistered} 6710E (24 núcleos / 24 hilos) \\
+Memoria RAM & 128\,GB (131,071\,MB) \\
+GPU / Driver / CUDA & NVIDIA RTX Pro 6000 Blackwell (49\,GB VRAM) / Driver \texttt{596.86} / CUDA \texttt{13.2} \\
+Simulador & NVIDIA Isaac Sim \texttt{6.2.0-rc.14} (\texttt{E:\textbackslash isaacsim}) \\
+Middleware ROS 2 & ROS 2 \texttt{humble} Desktop (RoboStack vía Pixi, \texttt{pixi.toml}) \\
+RMW / Transporte DDS & \texttt{rmw\_fastrtps\_cpp}, \texttt{ROS\_DOMAIN\_ID=0}, \texttt{FASTDDS\_BUILTIN\_TRANSPORTS=UDPv4} \\
+Extensiones Isaac Sim & \texttt{isaacsim.ros2.bridge-5.1.4}, \texttt{isaacsim.ros2.core-1.11.2}, \texttt{ur3.ros2.bridge\_compat-1.0.0} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{tcolorbox}[colback=boxblue,colframe=boxblueframe,title=\textbf{Diseño de comunicación DDS determinista (\texttt{UDPv4})}]
+Dado que NVIDIA Isaac Sim 6.2 utiliza sus bibliotecas internas de ROS 2 Humble (\texttt{isaacsim.ros2.core\textbackslash humble\textbackslash lib}) mientras que el workspace de control corre sobre el entorno ROS 2 Humble de Pixi/RoboStack en el mismo host, ambos procesos fijan explícitamente \texttt{FASTDDS\_BUILTIN\_TRANSPORTS=UDPv4}. Esto evita conflictos de memoria compartida (\textit{Shared Memory}, SHM) entre distintas compilaciones de FastDDS y garantiza descubrimiento instantáneo y entrega determinista de tópicos por \textit{loopback}.
+\end{tcolorbox}
+
+\subsection{Diagrama de Flujo de Datos e Interacción Isaac Sim $\leftrightarrow$ ROS 2}
+
+La Figura~\ref{fig:arquitectura_sistema} ilustra la arquitectura completa de comunicación en lazo cerrado entre los nodos de \texttt{ur3\_control\_system} en ROS 2 Humble y los componentes internos de NVIDIA Isaac Sim 6.2 (la extensión puente personalizada \texttt{ur3.ros2.bridge\_compat} y el \textit{Action Graph} de OmniGraph).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.9cm and 1.3cm,
+    box/.style={rectangle, draw=iberoDark, rounded corners=3pt, thick, align=center, minimum width=3.5cm, minimum height=1.05cm, font=\footnotesize},
+    rosbox/.style={box, fill=boxblue, draw=boxblueframe},
+    isaacbox/.style={box, fill=backcolour, draw=iberoRed},
+    arrow/.style={-{Stealth[length=2.4mm]}, thick, draw=iberoDark},
+    labelstyle/.style={font=\scriptsize\ttfamily, fill=white, inner sep=1.5pt}
+]
+
+% Nodos ROS 2
+\node[rosbox] (rp) {\textbf{ur3\_routine\_pick}\\Orquestador Pick \& Place\\(Lazo cerrado)};
+\node[rosbox, below=1.0cm of rp] (ik) {\textbf{ur3\_ik\_node}\\Solver IK Analítico D-H\\($d_6 = 0.1650\,$m)};
+\node[rosbox, below=1.0cm of ik] (jc) {\textbf{ur3\_joint\_controller}\\Conversión Grados $\rightarrow$ Rad};
+
+% Nodos Isaac Sim
+\node[isaacbox, right=3.8cm of rp] (ag) {\textbf{Action Graph (\texttt{/World/ActionGraph})}\\ROS2PublishJointState / Odometry\\ROS2SubscribeJointState (Gripper)\\Compare $<0.005 \rightarrow$ Surface Gripper};
+\node[isaacbox, below=1.0cm of ag] (ur3) {\textbf{Gemelo Digital USD}\\ \texttt{/World/ur3} + Robotiq Hand-E\\(6 Revolute + \texttt{Slider\_1/2} + Cubo)};
+\node[isaacbox, below=1.0cm of ur3] (ext) {\textbf{Extensión \texttt{ur3.ros2.bridge\_compat}}\\ \texttt{UsdPhysics.DriveAPI} ($22^\circ$/s)\\Reset automático PLAY/STOP};
+
+% Contenedores
+\begin{scope}[on background layer]
+    \node[draw=boxblueframe, dashed, thick, rounded corners=5pt, fill=boxblue!30, fit=(rp)(ik)(jc), inner sep=10pt, label={[font=\small\bfseries\color{boxblueframe}]above:ROS 2 Humble (Pixi / RoboStack)}] (rosgroup) {};
+    \node[draw=iberoRed, dashed, thick, rounded corners=5pt, fill=iberoRed!5, fit=(ag)(ur3)(ext), inner sep=10pt, label={[font=\small\bfseries\color{iberoRed}]above:NVIDIA Isaac Sim 6.2 (PhysX + USD)}] (isaacgroup) {};
+\end{scope}
+
+% Conexiones internas ROS 2
+\draw[arrow] (rp) -- node[labelstyle, right] {/ur3/target\_pose} (ik);
+\draw[arrow] (ik) -- node[labelstyle, right] {/ur3/target\_angles\_deg} (jc);
+\draw[arrow] (rp.west) -- ++(-0.55,0) |- node[labelstyle, pos=0.25, left] {HOME (0°)} (jc.west);
+
+% Conexiones internas Isaac Sim
+\draw[arrow] (ext) -- (ur3);
+\draw[arrow] (ag) -- (ur3);
+\draw[arrow] (ur3.east) -- ++(0.45,0) |- (ag.east);
+
+% Conexiones entre ROS 2 e Isaac Sim
+\draw[arrow, draw=iberoRed] (jc.east) -- node[labelstyle, above] {/joint\_command} node[labelstyle, below] {(JointState, rad)} (ext.west);
+\draw[arrow, draw=iberoRed] (rp.east) -- node[labelstyle, above] {/gripper\_joint\_states} node[labelstyle, below] {(JointState, m)} (ag.west);
+\draw[arrow, draw=boxblueframe] (ag.south west) -- ++(-0.7,-0.45) -- node[labelstyle, above, sloped] {/joint\_states (8 DOFs)} (ik.east);
+\draw[arrow, draw=boxblueframe] (ag.west) ++(0,-0.25) -| ++(-1.5,-0.55) |- node[labelstyle, pos=0.72, below] {Retroalimentación /joint\_states} (rp.south east);
+
+\end{tikzpicture}
+}
+\caption{Arquitectura de comunicación en lazo cerrado entre ROS 2 Humble (\texttt{ur3\_control\_system}) y NVIDIA Isaac Sim 6.2.}
+\label{fig:arquitectura_sistema}
+\end{figure}
+
+% ==============================================================================
+% 3. CONSTRUCCIÓN Y VALIDACIÓN DEL GEMELO DIGITAL (BASE DEL MANUAL)
+% ==============================================================================
+\section{Desarrollo y Validación del Gemelo Digital (UR3 + Robotiq Hand-E)}
+
+La construcción del gemelo digital partió del procedimiento metodológico documentado previamente en el \textit{Manual de Integración} (\texttt{docs/Manual.tex}), basado en la técnica de reemparentamiento y acoplamiento cinemático en jerarquía USD pura (sin dependencias de ensambladores externos), y evolucionó hasta una escena física autocontenida (\texttt{Collected\_UR3\_GRIPPER\_V13/UR3\_GRIPPER\_V13.usd}) lista para tareas de manipulación.
+
+\subsection{Integración Mecánica en USD y Acoplamiento Rígido (\texttt{FixedJoint})}
+
+El ensamble del manipulador y su efector final siguió cuatro pasos clave verificados en NVIDIA Isaac Sim:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Habilitación del puente ROS 2:} Activación y autocarga de la extensión \texttt{isaacsim.ros2.bridge} en el panel de extensiones de Isaac Sim (Figura~\ref{fig:manual_bridge}).
+    \item \textbf{Instanciación de los assets oficiales:} Importación del brazo \texttt{Isaac/Robots/UniversalRobots/ur3/ur3.usd} y de la pinza paralela editable \texttt{Isaac/Robots/Robotiq/Hand-E/Robotiq\_Hand\_E\_edit.usd} bajo la raíz \texttt{/World} (Figuras~\ref{fig:manual_ur3_visor} y~\ref{fig:manual_stage_inicial}).
+    \item \textbf{Alineación por reemparentamiento (\textit{Reparenting}):} Configurando \textit{Keep prim world transform when reparenting = Ask}, se trasladó el gripper hacia \texttt{/World/ur3/wrist\_3\_link/ft\_frame} preservando su transformación local y se restauró bajo \texttt{/World} heredando la transformación de la brida, ajustando las rotaciones cartesianas en \textit{Property $\rightarrow$ Transform} (Figura~\ref{fig:manual_gripper_transform}).
+    \item \textbf{Vinculación física independiente:} Se conservó intacta la cadena cinemática original del UR3 (\texttt{wrist\_3\_joint} uniendo \texttt{wrist\_2\_link} con \texttt{wrist\_3\_link}) y se creó una junta fija independiente (\texttt{FixedJoint}) vinculando \textbf{Body 0} = \texttt{/World/ur3/wrist\_3\_link} con \textbf{Body 1} = \texttt{/World/Robotiq\_Hand\_E\_edit/base\_link} (Figura~\ref{fig:manual_fixed_joint}). Al iniciar el solver PhysX, ambos cuerpos permanecen rígidamente acoplados sin oscilaciones ni desprendimientos.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figuras/ros2_bridge_extension.png}
+        \caption{Extensión \texttt{ros2.bridge} habilitada.}
+        \label{fig:manual_bridge}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figuras/ur3_visor.png}
+        \caption{UR3 instanciado en el visor de Isaac Sim.}
+        \label{fig:manual_ur3_visor}
+    \end{subfigure}
+    \vspace{0.3cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figuras/imagen_1_jerarquia_stage.png}
+        \caption{Jerarquía USD inicial bajo \texttt{/World}.}
+        \label{fig:manual_stage_inicial}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figuras/imagen_2_transformacion_gripper.png}
+        \caption{Alineación de transformación del Hand-E.}
+        \label{fig:manual_gripper_transform}
+    \end{subfigure}
+    \caption{Etapas base de integración del manipulador UR3 y el gripper Robotiq Hand-E documentadas en el Manual de Integración.}
+    \label{fig:manual_base_grid}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figuras/4.png}
+    \caption{Configuración del \texttt{FixedJoint} independiente vinculando rígidamente la brida \texttt{wrist\_3\_link} con la \texttt{base\_link} del efector final Robotiq Hand-E.}
+    \label{fig:manual_fixed_joint}
+\end{figure}
+
+\subsection{Actuación del Gripper y Sujeción Física Controlada (\textit{Surface Gripper})}
+
+Sobre la escena ensamblada (\texttt{UR3\_GRIPPER\_V13.usd}), se configuró el escenario de manipulación con plano de colisión (\texttt{GroundPlane}), cubo objetivo (\texttt{Cube}) y grupo de colisión del efector (\texttt{RobotGripperGroup}). Para lograr un agarre físicamente estable sin aplastamiento ni expulsión elástica del cubo en PhysX, se integró una lógica híbrida en \texttt{/World/ActionGraph}:
+\begin{itemize}[leftmargin=1.5em]
+    \item Los dedos prismáticos \texttt{Slider\_1} y \texttt{Slider\_2} reciben su apertura en metros a través del tópico \texttt{/gripper\_joint\_states}.
+    \item \textbf{Estado abierto (\texttt{GRIPPER\_OPEN = 0.025\,m}):} El comparador \texttt{Compare (< 0.005)} del \textit{Action Graph} evalúa en \texttt{False}, manteniendo desactivado el \textit{Surface Gripper}.
+    \item \textbf{Estado cerrado con fuerza controlada (\texttt{GRIPPER\_CLOSE = 0.004\,m}):} Al interpolarse suavemente el cierre desde $0.025\,$m hasta $0.004\,$m en $1.8\,$s a 20\,Hz, los dedos abrazan el cubo con una holgura calibrada que evita sobrecompresión y cruzan el umbral $<0.005\,$m, activando el \textit{Surface Gripper} para sostener la pieza con firmeza durante todo el traslado aéreo.
+\end{itemize}
+
+% ==============================================================================
+% 4. ARQUITECTURA DE SOFTWARE EN ROS 2 Y EXTENSIÓN PUENTE
+% ==============================================================================
+\section{Software de Control en ROS 2 (\texttt{ur3\_control\_system}) y Puente con Isaac Sim}
+
+\subsection{Extensión Puente en Isaac Sim (\texttt{ur3.ros2.bridge\_compat})}
+
+Para garantizar compatibilidad completa y control determinista de las articulaciones del UR3 en NVIDIA Isaac Sim 6.2, se desarrolló la extensión local \texttt{isaac\_exts/ur3.ros2.bridge\_compat} (\texttt{extension.py}), la cual se carga automáticamente al iniciar el simulador:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Integración con el ciclo de física:} Se suscribe a \texttt{/joint\_command} (\texttt{sensor\_msgs/msg/JointState}) y actualiza los actuadores dentro de \texttt{omni.physx.subscribe\_physics\_step\_events}.
+    \item \textbf{Actuación directa por \texttt{UsdPhysics.DriveAPI}:} Localiza las 6 juntas revolutas (\texttt{shoulder\_pan\_joint}, \texttt{shoulder\_lift\_joint}, \texttt{elbow\_joint}, \texttt{wrist\_1\_joint}, \texttt{wrist\_2\_joint}, \texttt{wrist\_3\_joint}) bajo \texttt{/World/ur3} y escribe sus metas angulares en grados.
+    \item \textbf{Limitador de velocidad angular:} Aplica una rampa suave limitada a $v_{\max} = 22.0^\circ/\text{s}$ (configurable vía \texttt{UR3\_MAX\_DEG\_PER\_SEC}), eliminando aceleraciones bruscas que pudieran desestabilizar la carga.
+    \item \textbf{Reinicio determinista en \textit{Timeline}:} Ante eventos \texttt{STOP} o \texttt{PLAY}, reinicia los 6 drives a $0.0^\circ$ y purga mensajes residuales en cola, asegurando que el brazo inicie siempre en \texttt{HOME}.
+\end{itemize}
+
+\subsection{Módulos y Nodos del Paquete ROS 2 \texttt{ur3\_control\_system}}
+
+El paquete ROS 2 \texttt{ur3\_control\_system} (\texttt{ament\_python}) encapsula la cinemática, el control articular, la planeación de trayectorias, la telemetría y la orquestación de tareas. La Tabla~\ref{tab:nodos_ros2} resume los ejecutables disponibles.
+
+\begin{table}[H]
+\centering
+\caption{Nodos ejecutables del paquete ROS 2 \texttt{ur3\_control\_system}.}
+\label{tab:nodos_ros2}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\ttfamily\footnotesize}p{3.5cm} >{\ttfamily\footnotesize}p{3.5cm} >{\raggedright\arraybackslash\footnotesize}X}
+\toprule
+\textbf{Ejecutable} & \textbf{Archivo fuente} & \textbf{Función técnica} \\
+\midrule
+joint\_controller & ur3\_joint\_controller.py & Se suscribe a \texttt{/ur3/target\_angles\_deg} (6 ángulos en grados) y consola interactiva; convierte a radianes y publica \texttt{JointState} en \texttt{/joint\_command}. \\
+ik\_node & ur3\_ik\_node.py & Solver analítico de cinemática inversa (IK) del UR3 con parámetros D-H extendidos ($d_6 = 0.1650\,$m), compensación de $180^\circ$ en base y selección de la rama óptima de mínima distancia articular respecto a \texttt{/joint\_states}. \\
+routine\_pick & ur3\_routine\_pick.py & Orquestador maestro de \textit{Pick \& Place} en \textbf{lazo cerrado}: valida llegada articular por retroalimentación de \texttt{/joint\_states} antes de cada transición, controla suavemente el gripper y retorna a \texttt{HOME}. \\
+ur3\_trajectory\_planner & ur3\_trajectory\_planner.py & Planeador cartesiano \texttt{MoveL} en línea recta a 50\,Hz con perfil polinomial quíntico suave $s(\tau)=10\tau^3-15\tau^4+6\tau^5$. \\
+telemetry\_streamer & ur3\_telemetry\_streamer.py & Cálculo de cinemática directa D-H y despliegue tabular en tiempo real a 50\,Hz. \\
+telemetry\_streamer\_isaac & ur3\_telemetry\_streamer\_isaac.py & Monitoreo en tiempo real de la pose reportada directamente por Isaac Sim en \texttt{/ur3/isaac\_pose}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Formulación Matemática de la Cinemática Inversa (\texttt{ur3\_ik\_node})}
+
+El nodo \texttt{ik\_node} resuelve analíticamente las hasta 8 ramas cinemáticas del manipulador UR3 empleando los parámetros estándar Denavit-Hartenberg en metros:
+\begin{equation}
+d_1 = 0.1519, \quad a_2 = -0.24365, \quad a_3 = -0.21325, \quad d_4 = 0.11235, \quad d_5 = 0.08535
+\end{equation}
+incorporando la extensión geométrica del efector final Robotiq Hand-E al último eslabón:
+\begin{equation}
+d_6 = d_{6,\text{UR3}} + \Delta_{\text{Hand-E}} = 0.0819 + 0.0831 = 0.1650\;\text{m}
+\end{equation}
+Dado un objetivo cartesiano $\mathbf{p} = [x, y, z]^T$ en el marco global de Isaac Sim y una orientación en representación eje-ángulo $(r_x, r_y, r_z)$, se aplica la compensación de rotación de $180^\circ$ alrededor del eje $Z$ de la base ($x_{\text{ur}} = -x$, $y_{\text{ur}} = -y$, $z_{\text{ur}} = z$, $\mathbf{R}_{\text{ur}} = \mathbf{R}_z(\pi)\mathbf{R}$) para construir la matriz homogénea $\mathbf{T}_{06}$. Entre todas las soluciones válidas $\mathbf{q}^{(k)} \in \mathbb{R}^6$, el solver selecciona automáticamente la configuración continua más cercana al estado actual $\mathbf{q}_{\text{actual}}$ leído de \texttt{/joint\_states}, minimizando la norma cuadrática angular:
+\begin{equation}
+\mathbf{q}^* = \arg\min_{k} \sum_{i=1}^{6} \left[\operatorname{atan2}\!\left(\sin(q_i^{(k)} - q_{i,\text{actual}}),\,\cos(q_i^{(k)} - q_{i,\text{actual}})\right)\right]^2
+\end{equation}
+Esto evita saltos bruscos de configuración (\textit{flips} de codo o muñeca) durante los movimientos de aproximación y traslado.
+
+\subsection{Mapa Completo de Tópicos ROS 2 y Archivos \texttt{launch}}
+
+La Tabla~\ref{tab:topicos_ros2} documenta los tópicos activos verificados durante la operación integrada. Para simplificar la ejecución, el archivo \texttt{launch/ur3\_routine\_pick.launch.py} levanta en un solo comando los tres nodos esenciales (\texttt{joint\_controller}, \texttt{ik\_node} y \texttt{routine\_pick}), complementado por \texttt{ur3\_ik.launch.py}, \texttt{ur3\_trajectory.launch.py} y \texttt{ur3\_system.launch.py}.
+
+\begin{table}[H]
+\centering
+\caption{Tópicos ROS 2 activos en la arquitectura de simulación UR3 + Hand-E.}
+\label{tab:topicos_ros2}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\ttfamily\scriptsize}p{3.1cm} >{\ttfamily\scriptsize}p{3.2cm} >{\raggedright\arraybackslash\scriptsize}p{2.7cm} >{\raggedright\arraybackslash\scriptsize}X}
+\toprule
+\textbf{Tópico} & \textbf{Tipo de mensaje} & \textbf{Publicador} & \textbf{Suscriptor(es) y propósito} \\
+\midrule
+/joint\_states & sensor\_msgs/JointState & Isaac Sim (ActionGraph) & \texttt{ik\_node}, \texttt{routine\_pick}, \texttt{telemetry\_streamer}: estado real de los 8 DOFs (6 brazo + 2 sliders). \\
+/joint\_command & sensor\_msgs/JointState & \texttt{joint\_controller} & Isaac Sim (\texttt{ur3.ros2.bridge\_compat}): consignas articulares en radianes para el UR3. \\
+/gripper\_joint\_states & sensor\_msgs/JointState & \texttt{routine\_pick} & Isaac Sim (ActionGraph): apertura/cierre en metros para \texttt{Slider\_1} y \texttt{Slider\_2}. \\
+/ur3/target\_pose & geometry\_msgs/PoseStamped & \texttt{routine\_pick} / \texttt{planner} & \texttt{ik\_node}: pose cartesiana objetivo $[x,y,z]$ y orientación $[r_x,r_y,r_z]$. \\
+/ur3/target\_angles\_deg & std\_msgs/Float64MultiArray & \texttt{ik\_node} / \texttt{routine\_pick} & \texttt{joint\_controller}, \texttt{routine\_pick}: 6 ángulos objetivo en grados. \\
+/ur3/isaac\_pose & nav\_msgs/Odometry & Isaac Sim (ActionGraph) & \texttt{trajectory\_planner}, \texttt{telemetry\_streamer\_isaac}: pose en mundo del efector. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+% 5. PRUEBA MAESTRA DE VALIDACIÓN: PICK & PLACE CON IK
+% ==============================================================================
+\section{Prueba Maestra de Validación: Rutina \textit{Pick \& Place} con Cinemática Inversa}
+
+Con el propósito de validar de manera integral la cadena completa ---gemelo digital UR3 + Hand-E, cinemática inversa analítica, comunicación ROS 2 $\leftrightarrow$ Isaac Sim en lazo cerrado y sujeción física controlada de un objeto--- se diseñó y ejecutó la prueba maestra mediante \texttt{ros2 launch ur3\_control\_system ur3\_routine\_pick.launch.py}.
+
+\subsection{Secuencia Sincronizada de 9 Fases}
+
+El cubo objetivo se ubica en $[-0.30,\,0.35]\,$m y la zona de colocación a $180^\circ$ en $[0.30,\,-0.35]\,$m, manteniendo la muñeca orientada verticalmente hacia abajo ($r_x = 3.140\,$rad, $r_y = 0$, $r_z = 0$). Cada transición se sincroniza verificando en \texttt{/joint\_states} que el error máximo entre las 6 articulaciones y su consigna permanezca dentro de la tolerancia angular durante el tiempo de asentamiento especificado (Tabla~\ref{tab:secuencia_pick}).
+
+\begin{table}[H]
+\centering
+\caption{Secuencia validada de 9 fases de la rutina maestra \textit{Pick \& Place} en lazo cerrado.}
+\label{tab:secuencia_pick}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash\bfseries}p{0.8cm} >{\raggedright\arraybackslash}p{3.4cm} >{\ttfamily\scriptsize}p{4.8cm} >{\raggedright\arraybackslash\footnotesize}X}
+\toprule
+Fase & Acción & Consigna / Coordenadas & Criterio de sincronización \\
+\midrule
+1 & Apertura inicial & Slider\_1/2 -> 0.025 m & Interpolación $0.5\,$s + espera $0.5\,$s \\
+2 & Aproximación superior & [-0.30, 0.35, 0.150] m & Error máx. $\le 2.5^\circ$ por $0.35\,$s \\
+3 & Descenso al cubo & [-0.30, 0.35, 0.100] m & Error máx. $\le 1.5^\circ$ por $0.50\,$s \\
+4 & Cierre suave / agarre & 0.025 -> 0.004 m (< 0.005) & Interpolación $1.8\,$s (20\,Hz) + $1.0\,$s \\
+5 & Elevación y arco $180^\circ$ & [-0.30,0.35,0.250] -> [0.00,0.42,0.250] -> [0.40,0.00,0.250] -> [0.30,-0.35,0.250] & Lazo cerrado en cada waypoint ($\le 2.5^\circ$) \\
+6 & Descenso en destino & [0.30, -0.35, 0.130] m & Error máx. $\le 1.5^\circ$ por $0.50\,$s \\
+7 & Apertura y liberación & 0.004 -> 0.025 m & Interpolación $1.8\,$s (20\,Hz) + $1.0\,$s \\
+8 & Retiro vertical seguro & [0.30, -0.35, 0.250] m & Error máx. $\le 2.5^\circ$ por $0.35\,$s \\
+9 & Retorno a \texttt{HOME} & [0, 0, 0, 0, 0, 0] deg & Error máx. $\le 2.5^\circ$ por $0.35\,$s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Resultados Cuantitativos y Verificación en Terminal}
+
+Durante la validación en la estación de trabajo (ejecución registrada en el log \texttt{2026-12-02-13-37-18}), se comprobó lo siguiente:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Descubrimiento completo de tópicos y nodos:} \texttt{ros2 topic list} confirmó los tópicos \texttt{/gripper\_joint\_states}, \texttt{/joint\_command}, \texttt{/joint\_states} y \texttt{/ur3/isaac\_pose}; \texttt{ros2 node list} confirmó los 3 nodos activos (\texttt{/ik\_node}, \texttt{/joint\_controller}, \texttt{/routine\_pick}).
+    \item \textbf{Telemetría de 8 grados de libertad:} La consulta \texttt{ros2 topic echo /joint\_states --once} devolvió las 6 articulaciones del UR3 junto con \texttt{Slider\_1} y \texttt{Slider\_2} ($0.025\,$m en estado inicial).
+    \item \textbf{Estabilidad física y tiempo de ciclo:} La extensión \texttt{ur3.ros2.bridge\_compat} enlazó los 6 drives a $22.0^\circ/\text{s}$ y la rutina completa de 9 fases concluyó en \textbf{$\approx 82.8\,$s} sin deslizamiento, sin expulsión del cubo al cerrar el gripper y sin rebote al depositarlo en el destino.
+\end{itemize}
+
+\begin{lstlisting}[language=bash, caption={Lectura real verificada de \texttt{/joint\_states} publicada por NVIDIA Isaac Sim 6.2 hacia ROS 2 Humble.}]
+name:
+- shoulder_pan_joint
+- shoulder_lift_joint
+- elbow_joint
+- wrist_1_joint
+- wrist_2_joint
+- wrist_3_joint
+- Slider_1
+- Slider_2
+position: [0.0, 0.0012, 0.0005, 0.0, 0.0, 0.0, 0.025, 0.025]
+\end{lstlisting}
+
+\subsection{Evidencia Visual Secuencial de la Ejecución}
+
+Las Figuras~\ref{fig:evidencias_parte1} y~\ref{fig:evidencias_parte2} documentan visualmente las ocho etapas clave de la prueba maestra en NVIDIA Isaac Sim 6.2 junto con la consola de ROS 2 Humble en ejecución.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{evidencias/figuras/01_estado_inicial_home_y_topicos_ros2.png}
+        \caption{Estado inicial en \texttt{HOME} y verificación de tópicos ROS 2.}
+        \label{fig:ev01}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{evidencias/figuras/02_aproximacion_y_descenso_al_cubo.png}
+        \caption{Lanzamiento de nodos y aproximación por IK sobre el cubo.}
+        \label{fig:ev02}
+    \end{subfigure}
+    \vspace{0.35cm}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{evidencias/figuras/03_agarre_y_elevacion_del_cubo.png}
+        \caption{Cierre suave del Robotiq Hand-E y elevación vertical del cubo.}
+        \label{fig:ev03}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{evidencias/figuras/04_transito_aereo_arco_1.png}
+        \caption{Tránsito aéreo por el primer waypoint del arco exterior.}
+        \label{fig:ev04}
+    \end{subfigure}
+    \caption{Evidencia visual de la prueba maestra \textit{Pick \& Place} (Fases 1 a 4): inicialización, aproximación por IK, agarre controlado y comienzo del traslado.}
+    \label{fig:evidencias_parte1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{evidencias/figuras/05_transito_aereo_arco_2.png}
+        \caption{Rotación de $180^\circ$ por el segundo waypoint aéreo con el cubo sujeto.}
+        \label{fig:ev05}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{evidencias/figuras/06_descenso_en_zona_destino.png}
+        \caption{Descenso vertical controlado hacia la zona de colocación.}
+        \label{fig:ev06}
+    \end{subfigure}
+    \vspace{0.35cm}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{evidencias/figuras/07_liberacion_del_cubo_y_retiro.png}
+        \caption{Apertura del gripper, liberación del cubo y retiro vertical.}
+        \label{fig:ev07}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{evidencias/figuras/08_retorno_home_rutina_completada.png}
+        \caption{Retorno a \texttt{HOME} con el cubo depositado en el destino final.}
+        \label{fig:ev08}
+    \end{subfigure}
+    \caption{Evidencia visual de la prueba maestra \textit{Pick \& Place} (Fases 5 a 8): traslado en arco de $180^\circ$, colocación, liberación y retorno a \texttt{HOME}.}
+    \label{fig:evidencias_parte2}
+\end{figure}
+
+% ==============================================================================
+% 6. GUÍA DE REPRODUCIBILIDAD PARA UN USUARIO NUEVO
+% ==============================================================================
+\section{Guía de Reproducibilidad para un Usuario Nuevo}
+
+Esta sección detalla el procedimiento exacto para que cualquier investigador o estudiante nuevo despliegue el repositorio y ejecute la prueba maestra de \textit{Pick \& Place} desde cero.
+
+\subsection{Requisitos Previos e Instalación Inicial (Única Vez)}
+\begin{enumerate}[leftmargin=1.5em]
+    \item Contar con \textbf{NVIDIA Isaac Sim 6.2} instalado en \texttt{E:\textbackslash isaacsim} y GPU NVIDIA compatible.
+    \item Instalar \textbf{Pixi} en Windows PowerShell (si aún no está disponible):
+\begin{lstlisting}[language=bash]
+iwr -useb https://pixi.sh/install.ps1 | iex
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+\end{lstlisting}
+    \item Clonar el repositorio, instalar las dependencias de ROS 2 Humble y compilar el workspace \texttt{ur3\_control\_system}:
+\begin{lstlisting}[language=bash]
+git clone https://github.com/SebasEng/investigacion_NVIDIA_UR3.git
+cd investigacion_NVIDIA_UR3
+pixi install
+pixi run build-ws
+\end{lstlisting}
+\end{enumerate}
+
+\subsection{Ejecución Paso a Paso de la Simulación}
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Iniciar NVIDIA Isaac Sim con ROS 2 Bridge y la extensión del UR3:} Ejecutar con doble clic \texttt{abrir\_isaac\_ros2.bat} en la raíz del repositorio. Este script configura automáticamente \texttt{ROS\_DISTRO=humble}, \texttt{RMW\_IMPLEMENTATION=rmw\_fastrtps\_cpp}, \texttt{ROS\_DOMAIN\_ID=0}, \texttt{FASTDDS\_BUILTIN\_TRANSPORTS=UDPv4} y habilita las extensiones \texttt{isaacsim.ros2.bridge} y \texttt{ur3.ros2.bridge\_compat}.
+    \item \textbf{Abrir la escena validada e iniciar física:} En Isaac Sim ir a \textbf{File $\rightarrow$ Open}, seleccionar \texttt{Collected\_UR3\_GRIPPER\_V13\textbackslash UR3\_GRIPPER\_V13.usd} (o \texttt{escenas\_usd\textbackslash UR3\_GRIPPER\_V13.usd}) y presionar \textbf{Play ($\blacktriangleright$)}. El manipulador se mantendrá estable en \texttt{HOME} ($0^\circ$).
+    \item \textbf{Abrir la consola de ROS 2 Humble:} Ejecutar \texttt{abrir\_ros2.bat} (o ejecutar \texttt{pixi shell} dentro de la carpeta del repositorio).
+    \item \textbf{Verificar conectividad DDS:}
+\begin{lstlisting}[language=bash]
+ros2 topic list
+ros2 topic echo /joint_states --once
+\end{lstlisting}
+    Confirmar la presencia de \texttt{/joint\_states}, \texttt{/joint\_command}, \texttt{/gripper\_joint\_states} y \texttt{/ur3/isaac\_pose}.
+    \item \textbf{Ejecutar la prueba maestra \textit{Pick \& Place}:}
+\begin{lstlisting}[language=bash]
+ros2 launch ur3_control_system ur3_routine_pick.launch.py
+\end{lstlisting}
+    Al observar que el robot deposita el cubo y retorna a \texttt{HOME}, presionar \texttt{Ctrl+C} en la terminal y \textbf{Stop ($\blacksquare$)} en Isaac Sim.
+\end{enumerate}
+
+\subsection{Solución Rápida de Problemas Comunes}
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Bloqueo de PowerShell (\texttt{ExecutionPolicy}):} Ejecutar \texttt{Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned} una sola vez.
+    \item \textbf{Ausencia de tópicos en \texttt{ros2 topic list}:} Verificar que Isaac Sim fue abierto mediante \texttt{abrir\_isaac\_ros2.bat} (no con el ejecutable genérico) y que la simulación está en \textbf{Play ($\blacktriangleright$)}.
+    \item \textbf{Error \texttt{Permission denied} al recompilar con \texttt{pixi run build-ws}:} Detener previamente cualquier proceso activo de \texttt{ros2 launch} con \texttt{Ctrl+C}.
+\end{itemize}
+
+% ==============================================================================
+% 7. PREPARACIÓN PARA APRENDIZAJE POR REFUERZO (RL) Y TRABAJO FUTURO
+% ==============================================================================
+\section{Preparación para Aprendizaje por Refuerzo (RL) y Hoja de Ruta}
+
+En estricto apego al rigor metodológico del proyecto, se reitera que \textbf{las etapas de Aprendizaje por Refuerzo Profundo (Etapas IV y V del protocolo) todavía no han comenzado}. Sin embargo, los resultados obtenidos en Otoño 2026 resuelven los cuellos de botella de ingeniería más críticos previos al entrenamiento de IA incorporada (\textit{Embodied AI}):
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Gemelo digital físicamente estable:} La escena \texttt{UR3\_GRIPPER\_V13.usd} valida la dinámica rígida del manipulador UR3 acoplado al Robotiq Hand-E, eliminando desprendimientos y divergencias del solver PhysX.
+    \item \textbf{Modelo de contacto y sujeción validado:} La interacción entre los dedos del Hand-E, el cubo y el \textit{Surface Gripper} proporciona una condición de agarre reproducible que servirá para detectar éxito en episodios de entrenamiento.
+    \item \textbf{Referencia cinemática (\textit{Baseline}):} La rutina maestra de \textit{Pick \& Place} por cinemática inversa establece una referencia cuantitativa de espacio de trabajo, alturas seguras, orientaciones de muñeca y tiempos de ciclo contra la cual evaluar políticas neuronales entrenadas por RL.
+    \item \textbf{Infraestructura GPU lista para paralelización:} La disponibilidad de 49\,GB de VRAM en la GPU NVIDIA RTX Pro 6000 Blackwell permite escalar de un entorno único en Isaac Sim a cientos o miles de instancias paralelas del UR3 en \textbf{NVIDIA Isaac Lab}.
+\end{enumerate}
+
+\textbf{Próximos pasos para el siguiente semestre:}
+\begin{itemize}[leftmargin=1.5em]
+    \item Migrar el gemelo digital UR3 + Robotiq Hand-E y la tarea de manipulación del cubo a un entorno vectorizado en \textbf{NVIDIA Isaac Lab}.
+    \item Diseñar y depurar las funciones de recompensa (\textit{reward functions}) para: (a) ejecución autónoma de \textit{pick and place} con variación de posiciones y geometrías, y (b) optimización de posturas articulares seguras libres de singularidades.
+    \item Entrenar políticas de control mediante algoritmos de RL (p.\,ej., PPO) aprovechando paralelización masiva en GPU, analizar curvas de convergencia e hiperparámetros, y evaluar la viabilidad de transferencia \textit{Sim2Real} hacia el UR3 físico del laboratorio.
+\end{itemize}
+
+% ==============================================================================
+% 8. CONCLUSIONES
+% ==============================================================================
+\section{Conclusiones}
+
+Durante el semestre Otoño 2026 se consolidó con éxito la plataforma base de simulación y control del proyecto \textit{Gemelo Digital y Aprendizaje por Refuerzo para Robótica Colaborativa (UR3) en NVIDIA Isaac}. La integración nativa de \textbf{NVIDIA Isaac Sim 6.2} y \textbf{ROS 2 Humble}, sumada al desarrollo de la extensión \texttt{ur3.ros2.bridge\_compat} y del paquete modular \texttt{ur3\_control\_system}, permitió validar en lazo cerrado una rutina completa de \textit{pick and place} con cinemática inversa analítica y agarre controlado del Robotiq Hand-E. Con las Etapas I, II y III concluidas y completamente documentadas para su reproducibilidad por nuevos usuarios, el proyecto dispone de una base técnica sólida y verificada para iniciar en el siguiente periodo el entrenamiento de agentes de Aprendizaje por Refuerzo en NVIDIA Isaac Lab.
+
+% ==============================================================================
+% REFERENCIAS BIBLIOGRÁFICAS
+% ==============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{wolniakowski2021}
+A. Wolniakowski, J. J. Quintana, M. Diaz, K. Miatliuk, y M. A. Ferrer, ``Towards human-like kinematics in industrial robotic arms: A case study on a UR3 robot,'' \textit{Proceedings - International Carnahan Conference on Security Technology (ICCST)}, 2021, doi: 10.1109/ICCST49569.2021.9717393.
+
+\bibitem{brunke2022}
+L. Brunke \textit{et al.}, ``Safe Learning in Robotics: From Learning-Based Control to Safe Reinforcement Learning,'' \textit{Annual Review of Control, Robotics, and Autonomous Systems}, vol. 5, pp. 411--444, 2022, doi: 10.1146/annurev-control-042920-020211.
+
+\bibitem{kroemer2021}
+O. Kroemer, S. Niekum, y G. Konidaris, ``A Review of Robot Learning for Manipulation: Challenges, Representations, and Algorithms,'' \textit{Journal of Machine Learning Research}, vol. 22, pp. 1--82, 2021.
+
+\bibitem{zhang2026}
+X. Zhang, G. Li, S. Shokouhi, y M. W. L. Thein, ``Modern Control Meets Machine Learning: A Review and Taxonomy of Synergistic Approaches for Robotics Applications,'' \textit{Actuators}, vol. 15, no. 5, p. 235, 2026, doi: 10.3390/ACT15050235.
+
+\bibitem{dulac2021}
+G. Dulac-Arnold \textit{et al.}, ``Challenges of real-world reinforcement learning: definitions, benchmarks and analysis,'' \textit{Machine Learning}, vol. 110, no. 9, pp. 2419--2468, 2021, doi: 10.1007/S10994-021-05961-4.
+
+\bibitem{ibarz2021}
+J. Ibarz, J. Tan, C. Finn, M. Kalakrishnan, P. Pastor, y S. Levine, ``How to train your robot with deep reinforcement learning: lessons we have learned,'' \textit{International Journal of Robotics Research}, vol. 40, no. 4--5, pp. 698--721, 2021, doi: 10.1177/0278364920987859.
+
+\bibitem{miao2023}
+Q. Miao, Y. Lv, M. Huang, X. Wang, y F. Y. Wang, ``Parallel Learning: Overview and Perspective for Computational Learning Across Syn2Real and Sim2Real,'' \textit{IEEE/CAA Journal of Automatica Sinica}, vol. 10, no. 3, pp. 603--631, 2023, doi: 10.1109/JAS.2023.123375.
+
+\bibitem{hu2024}
+X. Hu, S. Li, T. Huang, B. Tang, R. Huai, y L. Chen, ``How Simulation Helps Autonomous Driving: A Survey of Sim2real, Digital Twins, and Parallel Intelligence,'' \textit{IEEE Transactions on Intelligent Vehicles}, vol. 9, no. 1, pp. 593--612, 2024, doi: 10.1109/TIV.2023.3312777.
+
+\end{thebibliography}
+
+\end{document}
