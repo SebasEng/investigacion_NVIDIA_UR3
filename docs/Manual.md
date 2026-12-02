@@ -35,7 +35,8 @@ Para interactuar con el entorno ROS 2 instalado en el subsistema Linux desde el 
    ```
 3. Presione **Enter**. El prompt cambiará de `PS C:\...>` a la sintaxis interactiva de Linux: `usuario@DESKTOP:...:~$`.
 
-*Figura 1:* `figuras/terminal_linux_abierta.png` — *Ventana de terminal Linux (Ubuntu WSL2) iniciada mediante PowerShell.*
+![Ventana de terminal Linux (Ubuntu WSL2) iniciada mediante PowerShell.](figuras/terminal_linux_abierta.png)  
+*Figura 1: Ventana de terminal Linux (Ubuntu WSL2) iniciada mediante PowerShell.*
 
 ---
 
@@ -70,7 +71,8 @@ netsh interface portproxy add v4tov4 listenport=9387 listenaddress=$Windows_IP c
 netsh interface portproxy show v4tov4
 ```
 
-*Figura 2:* `figuras/portproxy_powershell.png` — *Tabla de confirmación de reglas de reenvío de puertos activas en PowerShell.*
+![Tabla de confirmación de reglas de reenvío de puertos activas en PowerShell.](figuras/portproxy_powershell.png)  
+*Figura 2: Tabla de confirmación de reglas de reenvío de puertos activas en PowerShell.*
 
 ---
 
@@ -93,7 +95,8 @@ Para iniciar el simulador desde su ruta de instalación raíz:
 2. En el buscador superior izquierdo, escriba `ros2.bridge`.
 3. Habilite las casillas **ENABLE** y **AUTOLOAD**.
 
-*Figura 3:* `figuras/ros2_bridge_extension.png` — *Panel de extensiones de Isaac Sim con el plugin ROS 2 Bridge habilitado.*
+![Panel de extensiones de Isaac Sim con el plugin ROS 2 Bridge habilitado.](figuras/ros2_bridge_extension.png)  
+*Figura 3: Panel de extensiones de Isaac Sim con el plugin ROS 2 Bridge habilitado.*
 
 ### 3.3 Prueba de Comunicación Bidireccional (`/clock`)
 
@@ -106,7 +109,8 @@ Para iniciar el simulador desde su ruta de instalación raíz:
    ros2 topic echo /clock
    ```
 
-*Figura 4:* `figuras/ros2_clock_echo.png` — *Salida de terminal en WSL2 mostrando la recepción continua de timestamps del tópico `/clock`.*
+![Salida de terminal en WSL2 mostrando la recepción continua de timestamps del tópico /clock.](figuras/ros2_clock_echo.png)  
+*Figura 4: Salida de terminal en WSL2 mostrando la recepción continua de timestamps del tópico `/clock`.*
 
 ---
 
@@ -120,8 +124,11 @@ El procedimiento implementado para el ensamble del brazo robótico y su herramie
    `Isaac/Robots/UniversalRobots/ur3/ur3.usd`
 2. Arrastre el archivo `ur3.usd` directamente a la jerarquía `/World` dentro del panel **Stage** o al visor central.
 
-*Figura 5:* `figuras/ur3_content.png` — *Localización del archivo USD del UR3 en el Content Browser.*  
-*Figura 6:* `figuras/ur3_visor.png` — *UR3 instanciado en el visor central.*
+![Localización del archivo USD del UR3 en el Content Browser.](figuras/ur3_content.png)  
+*Figura 5: Localización del archivo USD del UR3 en el Content Browser.*
+
+![UR3 instanciado en el visor central.](figuras/ur3_visor.png)  
+*Figura 6: UR3 instanciado en el visor central.*
 
 ### 4.2 Acoplamiento y Vinculación Cinemática del Gripper Robotiq Hand-E
 
@@ -131,7 +138,8 @@ El procedimiento implementado para el ensamble del brazo robótico y su herramie
    `Isaac/Robots/Robotiq/Hand-E/Robotiq_Hand_E_edit.usd`
 2. Arrastre el prim `Robotiq_Hand_E_edit` al panel **Stage**, situándolo dentro del nivel superior `/World`. Inicialmente, el gripper aparecerá solapado en el origen del robot.
 
-*Figura 7:* `figuras/imagen_1_jerarquia_stage.png` — *Jerarquía inicial en el panel Stage con el UR3 y el gripper instanciados bajo `/World`.*
+![Jerarquía inicial en el panel Stage con el UR3 y el gripper instanciados bajo /World.](figuras/imagen_1_jerarquia_stage.png)  
+*Figura 7: Jerarquía inicial en el panel Stage con el UR3 y el gripper instanciados bajo `/World`.*
 
 #### 4.2.2 Alineación por Reemparentamiento (Reparenting)
 
@@ -145,7 +153,8 @@ El procedimiento implementado para el ensamble del brazo robótico y su herramie
 7. En el cuadro de diálogo emergente, seleccione esta vez **Inherit parent transform**. Esto conserva las coordenadas relativas adquiridas respecto a la muñeca, pero restaura la pinza como un elemento independiente en la raíz.
 8. Con el prim del gripper seleccionado, diríjase al panel inferior **Property → Transform**, y ajuste las rotaciones cartesianas para orientar la brida de acople en contacto rasante con el robot.
 
-*Figura 8:* `figuras/imagen_2_transformacion_gripper.png` — *Ajuste de transformación y orientación relativa del prim `Robotiq_Hand_E_edit` en el panel Property.*
+![Ajuste de transformación y orientación relativa del prim Robotiq_Hand_E_edit en el panel Property.](figuras/imagen_2_transformacion_gripper.png)  
+*Figura 8: Ajuste de transformación y orientación relativa del prim `Robotiq_Hand_E_edit` en el panel Property.*
 
 #### 4.2.3 Vinculación Física Mediante Junta Fija Independiente (Fixed Joint)
 
@@ -159,7 +168,8 @@ Para garantizar la integridad estructural del manipulador y evitar la desconexi�
 3. **Verificación del ensamble:** Se generará un prim denominado `FixedJoint` en el árbol del **Stage**. Al inspeccionar sus propiedades, verifique que **Body 0** vincule a `wrist_3_link` y **Body 1** a `base_link`.
 4. **Validación dinámica:** Presione el botón **Play** (▶) en la barra lateral para iniciar el solver de PhysX. Compruebe que tanto el cilindro de la muñeca (*mesh*) como el efector Robotiq Hand-E permanezcan rígidamente unidos y estables sin oscilaciones ni desprendimientos durante la simulación.
 
-*Figura 9:* `figuras/4.png` — *Configuración del Fixed Joint independiente vinculando rígidamente la brida `wrist_3_link` con la `base_link` del efector final.*
+![Configuración del Fixed Joint independiente vinculando rígidamente la brida wrist_3_link con la base_link del efector final.](figuras/4.png)  
+*Figura 9: Configuración del Fixed Joint independiente vinculando rígidamente la brida `wrist_3_link` con la `base_link` del efector final.*
 
 ---
 
@@ -171,4 +181,5 @@ Para validar la instalación de paquetes y dependencias en la máquina virtual, 
 echo "=== DISTRO DE UBUNTU ===" && lsb_release -d && echo "" && echo "=== DISTRO DE ROS 2 INSTALADA ===" && echo "ROS_DISTRO: $ROS_DISTRO" && echo "" && echo "=== PAQUETES CLAVE DE ROS 2 DESCARGADOS ===" && dpkg -l | grep -E "ros-humble-(desktop|core|ros-base|vision-msgs|ackermann-msgs)" && echo "" && echo "=== COMANDO ROS2 ===" && which ros2
 ```
 
-*Figura 10:* `figuras/terminal_diagnostico_ros2.png` — *Reporte de verificación del sistema mostrando Ubuntu 22.04 LTS y ROS 2 Humble operativo.*
+![Reporte de verificación del sistema mostrando Ubuntu 22.04 LTS y ROS 2 Humble operativo.](figuras/terminal_diagnostico_ros2.png)  
+*Figura 10: Reporte de verificación del sistema mostrando Ubuntu 22.04 LTS y ROS 2 Humble operativo.*
